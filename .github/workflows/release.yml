@@ -1,0 +1,49 @@
+name: Release dataset
+
+on:
+  push:
+    tags: ["20[0-9][0-9].*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.DATASET_RELEASE == 'on'
+    uses: ./.github/workflows/check.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Only release what is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-release.txt
+      - run: python tools/build_release.py "$VERSION"
+      - name: Publish on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" dist/release/files/* --verify-tag --title "$VERSION" --notes-file dist/release/notes.md
+      - name: Copy to Hugging Face
+        if: vars.HF_DATASET != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET: ${{ vars.HF_DATASET }}
+        run: python tools/upload_huggingface.py "$VERSION" --dataset "$HF_DATASET"

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>မြန်မာအဘိဓာန်</title>
+<meta name="description" content="မြန်မာအဘိဓာန် အကျဉ်းချုပ်။ စကားလုံး သို့မဟုတ် အဓိပ္ပာယ်ဖြင့် ရှာဖွေနိုင်သော မြန်မာ–မြန်မာ အဘိဓာန်။">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="မြန်မာအဘိဓာန်">
+<meta property="og:description" content="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ်ဖြင့် ရှာဖွေနိုင်သော မြန်မာ–မြန်မာ အဘိဓာန်။">
+<meta property="og:url" content="{{ADDRESS}}/">
+<meta property="og:image" content="{{ADDRESS}}/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/noto-sans-myanmar-myanmar-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-serif-myanmar-myanmar-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="entries.json" as="fetch" crossorigin>
+<style>
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 400; font-display: swap; src: url(fonts/noto-sans-myanmar-latin-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 400; font-display: swap; src: url(fonts/noto-sans-myanmar-myanmar-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 500; font-display: swap; src: url(fonts/noto-sans-myanmar-latin-500-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 500; font-display: swap; src: url(fonts/noto-sans-myanmar-myanmar-500-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Serif Myanmar"; font-weight: 400; font-display: swap; src: url(fonts/noto-serif-myanmar-extra-400-normal.woff2) format("woff2"); unicode-range: U+3F, U+2018-2019, U+201C-201D, U+2026, U+FE00; }
+@font-face { font-family: "Noto Serif Myanmar"; font-weight: 400; font-display: swap; src: url(fonts/noto-serif-myanmar-myanmar-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Serif Myanmar"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-myanmar-extra-600-normal.woff2) format("woff2"); unicode-range: U+3F, U+2018-2019, U+201C-201D, U+2026, U+FE00; }
+@font-face { font-family: "Noto Serif Myanmar"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-myanmar-myanmar-600-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+[hidden] { display: none !important; }
+:root {
+  --page: #FBFAF7; --ink: #22201C; --soft: #4A463F; --muted: #6E685E; --accent: #7A4B3A; --hair: #E4E0D8;
+  --panel: #F3F0EA; --quiet: #756F64; --hair-soft: #E8E4DC; --field-line: #DDD8CE; --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --nudge-serif: .28em; --nudge-sans: .04em;
+  --serif: "Noto Serif Myanmar", "Noto Sans Myanmar", "Myanmar Text", "Padauk", serif;
+  --sans: "Noto Sans Myanmar", "Myanmar Text", "Padauk", system-ui, sans-serif;
+  --hw: 30px; --pron: 17px; --pos: 15px; --sense: 17px; --num: 15px; --lab: 13.5px; --quote: 16.5px; --cite: 13px; --hang: 30px;
+  --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #161513; --ink: #E6E2DA; --soft: #BDB7AC; --muted: #A09A8E; --accent: #C79A86; --hair: #2E2C28; --panel: #11100E; --quiet: #918B80; --hair-soft: #26241F; --field-line: #34312C; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #161513; --ink: #E6E2DA; --soft: #BDB7AC; --muted: #A09A8E; --accent: #C79A86; --hair: #2E2C28; --panel: #11100E; --quiet: #918B80; --hair-soft: #26241F; --field-line: #34312C; color-scheme: dark; }
+@media (min-width: 760px) {
+  :root { --hw: 38px; --pron: 18px; --pos: 16px; --sense: 19px; --num: 16px; --lab: 14.5px; --quote: 18px; --cite: 14px; --hang: 36px; --gl: max(40px, env(safe-area-inset-left, 0px)); --gr: max(40px, env(safe-area-inset-right, 0px)); }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.9; overflow-x: hidden; overflow-wrap: anywhere; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+sup { font-size: max(.56em, 12px); font-weight: 500; color: var(--accent); vertical-align: .62em; line-height: 0; margin-left: 2px; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.top { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--hair); min-height: 56px; }
+.top .title { font: 400 15px/1.9 var(--serif); color: var(--soft); margin-right: auto; padding: 8px 0; }
+.top .title span { position: relative; top: var(--nudge-serif); }
+.top a.nav, .top button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; font: 400 13.5px/1.9 var(--sans); color: var(--muted); white-space: nowrap; }
+.top a.nav[aria-current="page"] { color: var(--ink); }
+.top a.nav:hover, .top button:hover { color: var(--ink); }
+main { padding-top: 22px; padding-bottom: 72px; min-height: 70vh; }
+.note { font: 400 12.5px/1.9 var(--sans); color: var(--muted); }
+.bottom { border-top: 1px solid var(--hair); padding-top: 10px; padding-bottom: 28px; }
+
+.home { max-width: 640px; margin: 0 auto; }
+.field { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--ink); color: var(--muted); }
+.field input { flex: 1; min-width: 0; height: 60px; font: 400 20px/50px var(--serif); color: var(--ink); background: none; border: 0; padding: 10px 0 0; outline: none; appearance: none; }
+input::-webkit-search-cancel-button { display: none; }
+.field .clear { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -13px; color: var(--muted); }
+.field.has-q .clear { display: inline-flex; }
+.field.has-q > svg { display: none; }
+.field input::placeholder { color: var(--muted); opacity: 1; }
+.field:focus-within { border-bottom-color: var(--accent); }
+.res li { border-bottom: 1px solid var(--hair); }
+.res a { display: block; padding: 9px 0 8px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: .7em; }
+.row b { font: 600 18px/1.8 var(--serif); }
+.row .pos { font: 400 13px/1.9 var(--sans); color: var(--accent); white-space: nowrap; }
+.res p { font: 400 15px/1.9 var(--sans); color: var(--soft); }
+.res a:hover b, .pn a:hover { color: var(--accent); }
+.empty { padding: 18px 0; color: var(--muted); font-size: 14.5px; }
+.alpha { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; margin: 18px -4px 0; }
+.alpha a, .alpha span, .lgrid a, .lgrid span { display: flex; align-items: center; justify-content: center; border-radius: 10px; font: 400 20px/1.9 var(--serif); color: var(--ink); }
+.alpha a, .alpha span { height: 48px; }
+.alpha b, .lgrid b { position: relative; top: var(--nudge-serif); font-weight: inherit; }
+.alpha span, .lgrid span { color: var(--muted); opacity: .45; }
+.alpha a:hover, .lgrid a:hover { background: var(--tint); }
+.alpha a[aria-current="true"], .lgrid a[aria-current="true"] { background: var(--accent); color: var(--page); font-weight: 600; }
+
+
+.entry h1, .entry h2 { font: 600 var(--hw)/1.85 var(--serif); color: var(--ink); }
+.form + .form { margin-top: 1.2em; padding-top: 1em; border-top: 1px solid var(--hair); }
+.pron { font: 400 var(--pron)/2 var(--sans); color: var(--soft); }
+.pos { font: 500 var(--pos)/1.9 var(--sans); color: var(--accent); }
+.senses { margin-top: 1.5em; }
+.senses > li { margin-bottom: 1.5em; }
+.senses.numbered > li { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); }
+.senses .n { font: 400 var(--num)/calc(var(--sense) * 1.9) var(--sans); color: var(--muted); }
+.def { font: 400 var(--sense)/2.05 var(--sans); color: var(--ink); text-wrap: pretty; }
+.def a, .refs a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+.lab { display: block; font: 400 var(--lab)/1.9 var(--sans); color: var(--soft); }
+blockquote { margin-top: .8em; padding-left: 16px; border-left: 1px solid var(--hair); }
+blockquote p { font: 400 var(--quote)/1.9 var(--serif); color: var(--soft); text-wrap: pretty; }
+.cite { display: inline-block; font: 400 var(--cite)/1.9 var(--sans); color: var(--muted); margin-top: 2px; text-align: left; min-height: 32px; }
+button.cite { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
+.work { font: 400 13px/1.9 var(--sans); color: var(--muted); border-top: 1px solid var(--accent); padding-top: 8px; }
+.work b { display: block; font: 400 16px/1.9 var(--serif); color: var(--ink); }
+.work.inline { margin: 6px 0 4px; max-width: 320px; }
+.same { margin-top: .5em; padding-left: 14px; border-left: 1px solid var(--accent); }
+.same a { font: 400 var(--lab)/1.9 var(--sans); color: var(--muted); }
+.same a:hover { color: var(--accent); }
+.same p { font: 400 calc(var(--sense) - 1px)/1.9 var(--sans); color: var(--soft); }
+.back { margin: .6em 0 1em; display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.back .h { flex-basis: 100%; font: 400 12.5px/1.9 var(--sans); color: var(--muted); }
+.back a { font: 400 16px/2 var(--serif); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+.back a:hover { color: var(--accent); }
+.origin, .refs { font: 400 var(--lab)/1.9 var(--sans); color: var(--soft); }
+.foot { border-top: 1px solid var(--hair); margin-top: .4em; padding-top: 14px; }
+.foot .note { line-height: 2; }
+.pn { display: flex; justify-content: space-between; gap: 16px; font: 400 15px/1.9 var(--sans); color: var(--soft); }
+.pn a { display: inline-flex; align-items: baseline; gap: .4em; min-height: 40px; }
+.pn i { font-style: normal; color: var(--muted); }
+.pn .r { text-align: right; margin-left: auto; }
+.pn-top { border-bottom: 1px solid var(--hair); margin-bottom: 20px; }
+.pn-top .pn { font-size: 14px; line-height: 2; padding: 4px 0 8px; color: var(--muted); }
+
+@media (min-width: 760px) {
+  .top .title { font-size: 16px; color: var(--ink); }
+  main { padding-top: 34px; }
+}
+.words-col { position: relative; }
+.words-col ol { padding-bottom: 32px; }
+.words-col li a { display: flex; align-items: baseline; justify-content: space-between; gap: .7em; font: 400 16.5px/1.74 var(--serif); padding-top: calc(2 * var(--nudge-serif)); color: var(--ink); }
+.words-col li a .pos { font: 400 13px/1.9 var(--sans); color: var(--muted); white-space: nowrap; position: relative; top: -.1em; }
+.words-col li a:hover { color: var(--accent); }
+.words-col li a[aria-current], .sr a.kb { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; background: var(--tint); }
+.words-col li a[aria-current] { font-weight: 600; }
+.words-col li a[aria-current]:hover { color: var(--ink); }
+.sh { display: flex; align-items: center; gap: 10px; position: sticky; top: var(--stick, 0px); z-index: 1; background: var(--page); font: 400 12.5px/2 var(--sans); color: var(--quiet); margin-top: 16px; }
+.sh:first-child { margin-top: 6px; }
+.sh i { flex: 1; height: 1px; background: var(--hair-soft); position: relative; top: calc(-1 * var(--nudge-sans)); }
+.hit { color: var(--accent); }
+.sr-h { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 2px; font: 400 12.5px/2 var(--sans); color: var(--quiet); }
+.sr-none { padding: 14px 0; font: 400 14px/1.9 var(--sans); color: var(--muted); }
+.sr-prompt { padding: 18px 0; font: 400 14px/1.9 var(--sans); color: var(--muted); }
+.sr-prompt b { display: block; font-weight: 500; color: var(--soft); }
+.sr-prompt span { display: block; margin-top: 10px; font-size: 12.5px; color: var(--quiet); }
+.panel-head { display: none; }
+.mh { font: 500 13.5px/2 var(--sans); color: var(--accent); margin-top: 22px; }
+.entry-col > .note { color: var(--muted); padding-top: 20px; }
+.tolist { display: inline-flex; gap: .4em; font: 400 14px/1.9 var(--sans); color: var(--muted); min-height: 40px; align-items: center; }
+.tolist i { font-style: normal; }
+.tolist:hover { color: var(--accent); }
+@media (max-width: 759px) {
+  body.in-cols .bottom { display: none; }
+  .alpha.col { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--hair); margin: -22px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 0 var(--gr) 0 var(--gl); height: 46px; align-items: center; }
+  .alpha.col::-webkit-scrollbar { display: none; }
+  .alpha.col { display: flex; }
+  .alpha.col a, .alpha.col span { flex: none; min-width: 34px; height: 36px; border-radius: 8px; font-size: 17px; }
+  .cols { --stick: calc(46px + env(safe-area-inset-top, 0px)); }
+  .entry-mode .panel, .entry-mode .alpha.col, .list-mode .entry-col { display: none; }
+  .entry-mode .entry-col { margin-top: -18px; padding-bottom: 64px; }
+  .pn-top { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0; background: var(--page); border: 0; border-top: 1px solid var(--hair); padding: 0 var(--gr) env(safe-area-inset-bottom, 0px) var(--gl); }
+  .pn-top .pn { padding: 0; font-size: 15px; color: var(--soft); }
+  .pn-top .pn a { min-height: 52px; align-items: center; max-width: 50%; }
+}
+@media (min-width: 760px) {
+  body.in-cols main { padding: 0; min-height: 0; }
+  body.in-cols .bottom { display: none; }
+  #nav-home { display: none; }
+  .cols { display: grid; grid-template-columns: 310px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 57px); }
+  .entry-col, .panel-body { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .entry-col:hover, .entry-col:focus-within, .panel-body:hover, .panel-body:focus-within { scrollbar-color: var(--hair) transparent; }
+  .entry-col::-webkit-scrollbar, .panel-body::-webkit-scrollbar { width: 6px; }
+  .entry-col::-webkit-scrollbar-track, .panel-body::-webkit-scrollbar-track { background: transparent; }
+  .entry-col::-webkit-scrollbar-thumb, .panel-body::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+  .entry-col:hover::-webkit-scrollbar-thumb, .panel-body:hover::-webkit-scrollbar-thumb { background: var(--hair); }
+  .alpha.col { display: none; }
+  .panel { display: flex; flex-direction: column; min-height: 0; overflow: hidden; margin-left: calc(-1 * var(--gl)); background: var(--panel); border-right: 1px solid var(--hair); }
+  .panel-head { display: block; position: relative; flex: none; z-index: 3; }
+  .panel-top { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px 12px var(--gl); border-bottom: 1px solid var(--hair); }
+  .lp { flex: none; display: flex; align-items: center; gap: 6px; height: 40px; font: 600 26px/1.9 var(--serif); color: var(--ink); }
+  .lp b { position: relative; top: var(--nudge-serif); font-weight: inherit; }
+  .lp svg { width: 16px; height: 16px; color: var(--accent); }
+  .lp[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sf { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 12px; background: var(--page); border: 1px solid var(--field-line); border-radius: 8px; color: var(--quiet); cursor: text; }
+  .sf svg { width: 16px; height: 16px; }
+  .sf:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+  .sf input { flex: 1; min-width: 0; border: 0; background: none; outline: none; padding: 0; font: 400 15px/1.9 var(--sans); color: var(--ink); }
+  .sf input::placeholder { color: var(--quiet); opacity: 1; font-size: 14px; }
+  .sf input:focus-visible { outline: none; }
+  .sf kbd { flex: none; font: 500 11px/1 system-ui, sans-serif; color: var(--quiet); border: 1px solid var(--field-line); border-radius: 4px; padding: 3px 6px; background: var(--panel); }
+  .sf-x { display: none; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 12px; background: var(--hair-soft); color: var(--muted); }
+  .sf-x svg { width: 12px; height: 12px; stroke-width: 2; }
+  .sf.has-q kbd, .sf:focus-within kbd { display: none; }
+  .sf.has-q .sf-x { display: inline-flex; }
+  .lgrid { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 2px; padding: 10px 18px 14px var(--gl); background: var(--panel); border-bottom: 1px solid var(--hair); }
+  .lgrid[hidden] { display: none; }
+  .lgrid a, .lgrid span { height: 40px; margin: 0 2px; border-radius: 8px; font-size: 17px; }
+  .panel-body { flex: 1; position: relative; padding: 0 18px 0 var(--gl); transition: opacity .12s; }
+  .panel.open .panel-body { opacity: .35; }
+  .panel .sh { top: 0; background: var(--panel); }
+  .entry-col { padding: 0 48px 48px; }
+  .entry-inner { max-width: 650px; padding-top: 10px; }
+  .tolist { display: none; }
+}
+.note.wait { padding: 24px 0; }
+.group { font: 400 12.5px/2 var(--sans); color: var(--quiet); margin-top: 22px; border-bottom: 1px solid var(--hair); }
+.group:first-child { margin-top: 12px; }
+.panel .group { border-color: var(--hair-soft); margin-bottom: 4px; }
+.res a.kb { background: var(--tint); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
+.words-col .sr { padding-bottom: 8px; }
+.words-col .sr li a { flex-wrap: wrap; gap: 0 .7em; }
+.sr li .snip { flex-basis: 100%; font: 400 13.5px/1.8 var(--sans); color: var(--muted); margin-top: -2px; padding-bottom: 8px; }
+@media (prefers-reduced-motion: no-preference) { a, button { transition: color .12s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="title" href="#"><span>မြန်မာအဘိဓာန် အကျဉ်းချုပ်</span></a>
+    <a class="nav" id="nav-home" href="#" aria-label="ရှာဖွေရန်"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></a>
+    <a class="nav" id="nav-browse" href="#l-0">အက္ခရာစဉ်</a>
+    <button id="theme" type="button" aria-label="အလင်း / အမှောင် ပြောင်းရန်"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button>
+  </header>
+  <main id="view" tabindex="-1"><p class="note wait">ဖွင့်နေသည် …</p></main>
+  <footer class="bottom note" id="proto-note"></footer>
+</div>
+<script>
+(async function () {
+  const DIGITS = '၀၁၂၃၄၅၆၇၈၉';
+  const SUP = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+  const SYLLABLE_START = /(?=[က-အဣ-ဧဩဪ](?!့?[်္]))/u;
+  const TITLE = document.title;
+  const GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>';
+  const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+  const root = document.documentElement;
+  const view = document.getElementById('view');
+  const my = n => String(n).replace(/\d/g, d => DIGITS[d]);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch (err) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch (err) {} },
+  };
+
+  const savedTheme = store.get('abhidan-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
+  document.getElementById('theme').addEventListener('click', () => {
+    const now = root.getAttribute('data-theme');
+    const dark = now === 'dark' || (!now && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    store.set('abhidan-theme', dark ? 'light' : 'dark');
+  });
+
+  let E, D;
+  try {
+    [E, D] = await Promise.all(['entries.json', 'reference.json'].map(async f => {
+      const r = await fetch(f);
+      if (!r.ok) throw new Error(f);
+      return r.json();
+    }));
+  } catch (err) {
+    view.innerHTML = '<p class="note wait">အဘိဓာန်ကို ဖွင့်၍ မရပါ။ စာမျက်နှာကို ပြန်ဖွင့်ကြည့်ပါ။</p>';
+    return;
+  }
+  const { abbr: ABBR, works: WORKS, consonants: LETTERS } = D;
+  const MEDIAL = Object.fromEntries(D.medials.map(([mark, name], k) => [k + 1, { mark, name }]));
+  const full = a => ABBR[a] || a;
+
+  const JOINS_BEFORE = /[ါ-ှၖ-ၙ]/;
+  const FOLDED = { 'ါ': 'ာ', 'ဥ': 'ဉ', '၀': 'ဝ', '၎': '၄', '-': '', '~': '', '\u200b': '', '\u200c': '', '\u200d': '', '\u2060': '' };
+  function fold(source) {
+    const s = source.normalize('NFC');
+    let out = '';
+    const at = [];
+    for (let i = 0; i < s.length; i++) {
+      let ch = s[i], from = i;
+      if (/\s/.test(ch)) continue;
+      if (ch === 'စ' && s[i + 1] === 'ျ') { ch = 'ဈ'; i++; }
+      else if (s.startsWith('သြော်', i)) { ch = 'ဪ'; i += 4; }
+      else if (ch === 'သ' && s[i + 1] === 'ြ') { ch = 'ဩ'; i++; }
+      else if (ch in FOLDED) ch = FOLDED[ch];
+      if (!ch) continue;
+      out += ch;
+      at.push(from);
+    }
+    return { s, out, at };
+  }
+  function endsSyllable(folded, k) {
+    const next = folded[k];
+    if (next === undefined) return true;
+    if (JOINS_BEFORE.test(next)) return false;
+    return !/^့?[်္]/.test(folded.slice(k + 1, k + 3));
+  }
+  function wholeMatch(folded, q) {
+    for (let k = folded.indexOf(q); k >= 0; k = folded.indexOf(q, k + 1)) {
+      if (folded[k - 1] !== '္' && endsSyllable(folded, k + q.length)) return k;
+    }
+    return -1;
+  }
+  function markHit(source, q, k) {
+    const f = fold(source);
+    if (k === undefined) k = f.out.indexOf(q);
+    if (k < 0) return esc(source);
+    const from = f.at[k];
+    let to = k + q.length < f.at.length ? f.at[k + q.length] : f.s.length;
+    while (to < f.s.length && (JOINS_BEFORE.test(f.s[to]) || f.s[to - 1] === '္')) to++;
+    const tail = f.s.slice(from, to).match(/\s*$/)[0].length;
+    return esc(f.s.slice(0, from)) + '<span class="hit">' + esc(f.s.slice(from, to - tail)) + '</span>' + esc(f.s.slice(to - tail));
+  }
+
+  function firstSyllable(word) {
+    const parts = [];
+    let buf = '';
+    for (const piece of word.replace(/[~\s]+/g, '').split(SYLLABLE_START)) {
+      if (buf.endsWith('္')) { buf += piece; continue; }
+      if (buf) parts.push(buf);
+      buf = piece;
+    }
+    if (buf) parts.push(buf);
+    return (parts[0] || word).trim();
+  }
+  const byId = new Map(), byHeadword = new Map(), byC = new Map(), groupsOf = new Map();
+  E.forEach((e, i) => {
+    e.i = i;
+    e.key = e.headword.normalize('NFC');
+    e.fold = fold(e.headword).out;
+    e.syl = firstSyllable(e.headword);
+    byId.set(e.id, e);
+    if (!byHeadword.has(e.key)) byHeadword.set(e.key, []);
+    byHeadword.get(e.key).push(e);
+    if (e.c == null) return;
+    if (!byC.has(e.c)) { byC.set(e.c, []); groupsOf.set(e.c, []); }
+    byC.get(e.c).push(e);
+    const groups = groupsOf.get(e.c), last = groups[groups.length - 1];
+    if (last && last.m === e.m && last.syl === e.syl) last.words.push(e);
+    else groups.push({ m: e.m, syl: e.syl, words: [e] });
+  });
+  document.getElementById('proto-note').textContent =
+    'စမ်းသပ်ပုံစံ · နမူနာ စာမျက်နှာ ' + my(D.pages) + ' မျက်နှာမှ စကားလုံး ' + my(E.length) + ' လုံးသာ ပါသည်။';
+
+  const hw = e => esc(e.headword) + (e.homograph ? '<sup>' + my(e.homograph) + '</sup>' : '');
+  const posOf = e => e.forms[0] && e.forms[0].pos ? full(e.forms[0].pos) : '';
+  const sensesOf = e => e.forms.flatMap(f => f.senses);
+  const defsOf = e => e.defs || (e.defs = sensesOf(e).map(s => s.definition || '').filter(Boolean).map(t => ({ t, f: fold(t).out })));
+  function shorten(t, from = 0) {
+    let a = 0;
+    if (from > 50) { a = t.lastIndexOf(' ', from - 20); a = a < 0 ? 0 : a + 1; }
+    let s = t.slice(a);
+    if (s.length > 100) { const cut = s.lastIndexOf(' ', 100); s = s.slice(0, cut > 40 ? cut : 100) + ' …'; }
+    return (a ? '… ' : '') + s;
+  }
+  const gloss = e => shorten((defsOf(e)[0] || { t: e.raw || '' }).t);
+  function snippet(e, q) {
+    const d = defsOf(e).find(x => wholeMatch(x.f, q) >= 0);
+    const at = fold(d.t).at[wholeMatch(d.f, q)];
+    const s = shorten(d.t.normalize('NFC'), at);
+    const k = wholeMatch(fold(s).out, q);
+    return k < 0 ? esc(s) : markHit(s, q, k);
+  }
+
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        best = Math.min(best, next[j]);
+      }
+      if (best > max) return max + 1;
+      row = next;
+    }
+    return row[b.length];
+  }
+  const LIMITS = { words: 60, near: 8, meaning: 30 };
+  function search(text) {
+    const q = fold(text).out;
+    if (!q) return null;
+    const exact = [], starts = [], inside = [], near = [], meaning = [];
+    E.forEach(e => {
+      if (e.fold === q) exact.push(e);
+      else if (e.fold.startsWith(q)) starts.push(e);
+      else if (wholeMatch(e.fold, q) >= 0) inside.push(e);
+      else if (q.length > 1) {
+        const at = Math.min(...defsOf(e).map(d => { const k = wholeMatch(d.f, q); return k < 0 ? Infinity : k; }));
+        if (at < Infinity) meaning.push([at, e]);
+      }
+    });
+    meaning.sort((a, b) => a[0] - b[0]);
+    if (!exact.length && !starts.length && q.length > 3) {
+      const max = q.length < 7 ? 1 : 2;
+      E.forEach(e => { const d = distance(q, e.fold, max); if (d <= max) near.push([d, e]); });
+      near.sort((a, b) => a[0] - b[0]);
+    }
+    const nearWords = new Set(near.map(x => x[1]));
+    const groups = [
+      { kind: 'words', title: '', list: exact.concat(starts, inside.filter(e => !nearWords.has(e))) },
+      { kind: 'near', title: 'စာလုံးပေါင်း နီးစပ်သော စကားလုံးများ', list: near.map(x => x[1]) },
+      { kind: 'meaning', title: 'အဓိပ္ပာယ်ထဲတွင် ပါသည်', list: meaning.map(x => x[1]).filter(e => !nearWords.has(e)) },
+    ].filter(g => g.list.length);
+    return { q, groups };
+  }
+  const groupTitle = g => g.title ? '<div class="group">' + esc(g.title) + '</div>' : '';
+  const nameHit = (e, g, q) => (g.kind === 'words' ? markHit(e.headword, q, e.fold.startsWith(q) ? 0 : wholeMatch(e.fold, q)) : esc(e.headword)) +
+    (e.homograph ? '<sup>' + my(e.homograph) + '</sup>' : '');
+
+  function findRef(ref) {
+    let n = 0, base = '';
+    for (const ch of ref) { if (ch in SUP) n = n * 10 + SUP[ch]; else base += ch; }
+    const list = byHeadword.get(base.trim().normalize('NFC'));
+    if (!list) return null;
+    return (n && list.find(e => e.homograph === n)) || list[0];
+  }
+  const backlinks = new Map();
+  E.forEach(e => e.cross_refs.forEach(r => {
+    const t = findRef(r);
+    if (!t || t === e) return;
+    if (!backlinks.has(t)) backlinks.set(t, []);
+    if (!backlinks.get(t).includes(e)) backlinks.get(t).push(e);
+  }));
+  const link = (e, inner) => '<a href="#' + e.id + '">' + inner + '</a>';
+  function backlinksHTML(e) {
+    const list = backlinks.get(e);
+    return list ? '<section class="back"><div class="h">ဤစကားလုံးကို ညွှန်းထားသော စကားလုံးများ</div>' + list.map(b => link(b, hw(b))).join('') + '</section>' : '';
+  }
+  function workHTML(k) {
+    const w = WORKS[k];
+    return '<div class="work inline">' + esc(k) + '<b>' + esc(w.title) + '</b>' + (w.author ? esc(w.author) + '<br>' : '') + esc(w.publication) + '</div>';
+  }
+  function linkRefs(text, refs, used) {
+    let html = esc(text);
+    refs.forEach(ref => {
+      const target = findRef(ref), r = esc(ref), at = html.indexOf(r);
+      if (!target || at < 0 || used.has(ref)) return;
+      used.add(ref);
+      html = html.slice(0, at) + link(target, r) + html.slice(at + r.length);
+    });
+    return html;
+  }
+  function borrowed(s, refs) {
+    const d = s.definition || '';
+    if (!/(အတူတူ|ရှု)။\s*$/.test(d) || /လည်း ?ရှု။\s*$/.test(d)) return '';
+    const ref = refs.find(r => d.includes(r));
+    const t = ref && findRef(ref);
+    if (!t || !t.forms.length) return '';
+    const nums = (d.slice(d.indexOf('–') + 1).match(/[၀-၉]+/g) || []).map(x => +[...x].map(c => DIGITS.indexOf(c)).join(''));
+    let ss = sensesOf(t);
+    if (nums.length) ss = ss.filter(x => nums.includes(x.number));
+    if (!ss.length) return '';
+    return '<div class="same">' + link(t, hw(t)) +
+      ss.map(x => '<p>' + (x.number != null && ss.length > 1 ? my(x.number) + '၊ ' : '') + esc(x.definition || '') + '</p>').join('') + '</div>';
+  }
+  const spoken = p => p.split('/').map(x => x.trim()).filter(Boolean).join(' / ');
+  const quoted = t => /^[“"]/.test(t) ? t : '“' + t + '”';
+  function entryHTML(e) {
+    const used = new Set(), refs = e.cross_refs;
+    let html = '<article class="entry"><h1>' + hw(e) + '</h1>';
+    if (!e.forms.length) html += '<ol class="senses"><li><p class="def">' + esc(e.raw || '') + '</p></li></ol>';
+    e.forms.forEach(f => {
+      const numbered = f.senses.some(s => s.number != null);
+      html += '<section class="form">';
+      if (f.pronunciation) html += '<div class="pron">/ ' + esc(spoken(f.pronunciation)) + ' /</div>';
+      if (f.pos) html += '<div class="pos">' + esc(full(f.pos)) + '</div>';
+      html += '<ol class="senses' + (numbered ? ' numbered' : '') + '">';
+      f.senses.forEach(s => {
+        html += '<li>' + (numbered ? '<span class="n">' + (s.number != null ? my(s.number) : '') + '</span>' : '') + '<div>';
+        if (s.labels && s.labels.length) html += '<span class="lab">' + s.labels.map(l => esc(full(l))).join(' · ') + '</span>';
+        html += '<p class="def">' + linkRefs(s.definition || '', refs, used) + '</p>' + borrowed(s, refs);
+        (s.examples || []).forEach(x => {
+          html += '<blockquote><p>' + esc(quoted(x.text)) + '</p>';
+          if (x.source) html += x.work
+            ? '<button type="button" class="cite" data-work="' + esc(x.work) + '" aria-expanded="false">' + esc(x.source) + '</button><div class="slot"></div>'
+            : '<span class="cite">' + esc(x.source) + '</span>';
+          html += '</blockquote>';
+        });
+        html += '</div></li>';
+      });
+      html += '</ol></section>';
+    });
+    if (e.origin) html += '<div class="origin">မူရင်းဘာသာ · ' + esc(full(e.origin)) + '</div>';
+    const rest = refs.filter(r => !used.has(r));
+    if (rest.length) html += '<div class="refs">→ ' + rest.map(r => { const t = findRef(r); return t ? link(t, esc(r)) : esc(r); }).join(' · ') + '</div>';
+    return html + '</article>';
+  }
+  const placeOf = e => 'အတွဲ ' + my(e.vol) + ' · စာမျက်နှာ ' + e.page;
+  function lettersHTML(current) {
+    return LETTERS.map((c, k) => byC.has(k)
+      ? '<a href="#l-' + k + '"' + (k === current ? ' aria-current="true"' : '') + '><b>' + c + '</b></a>'
+      : '<span aria-hidden="true"><b>' + c + '</b></span>').join('');
+  }
+  function medialTitle(c, m) { return esc(LETTERS[c] + MEDIAL[m].mark) + ' · ' + esc(MEDIAL[m].name); }
+  function wordsHTML(c) {
+    let html = '<nav class="words-col" aria-label="စကားလုံးများ"><ol>', lastM = 0;
+    (groupsOf.get(c) || []).forEach(g => {
+      if (g.m && g.m !== lastM && MEDIAL[g.m]) html += '<li class="mh">' + medialTitle(c, g.m) + '</li>';
+      lastM = g.m;
+      html += '<li class="sh"><span>' + esc(g.syl) + '</span><i aria-hidden="true"></i><span>' + my(g.words.length) + '</span></li>' +
+        g.words.map(e => '<li>' + link(e, '<span>' + hw(e) + '</span><span class="pos">' + esc(posOf(e)) + '</span>') + '</li>').join('');
+    });
+    return html + '</ol></nav>';
+  }
+  const desktop = () => matchMedia('(min-width: 760px)').matches;
+
+  const startHTML = () => '<nav class="alpha" aria-label="အက္ခရာစဉ်">' + lettersHTML() + '</nav>';
+  let query = '', homeY = 0;
+  function resultsHTML() {
+    const r = search(query);
+    if (!r) return startHTML();
+    if (!r.groups.length) return '<div class="empty">“' + esc(query.trim()) + '” ကို နမူနာတွင် မတွေ့ပါ။</div><nav class="alpha" aria-label="အက္ခရာစဉ်">' + lettersHTML() + '</nav>';
+    return r.groups.map(g => groupTitle(g) + '<ol class="res">' + g.list.slice(0, LIMITS[g.kind]).map(e =>
+      '<li>' + link(e, '<div class="row"><b>' + nameHit(e, g, r.q) + '</b><span class="pos">' + esc(posOf(e)) + '</span></div><p>' + (g.kind === 'meaning' ? snippet(e, r.q) : esc(gloss(e))) + '</p>') + '</li>').join('') + '</ol>').join('');
+  }
+  function listKeys(input, links, onEscape) {
+    let kb = -1;
+    const mark = () => links().forEach((a, k) => { a.classList.toggle('kb', k === kb); if (k === kb) a.scrollIntoView({ block: 'nearest' }); });
+    input.addEventListener('input', () => { kb = -1; });
+    input.addEventListener('keydown', ev => {
+      const n = links().length;
+      if (ev.isComposing) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); kb = -1; onEscape(); }
+      else if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && n) { ev.preventDefault(); kb = ev.key === 'ArrowDown' ? (kb + 1) % n : (Math.max(kb, 0) - 1 + n) % n; mark(); }
+      else if (ev.key === 'Enter' && n) { ev.preventDefault(); location.hash = links()[Math.max(kb, 0)].getAttribute('href'); input.blur(); }
+    });
+  }
+  function renderHome(focus) {
+    view.innerHTML = '<div class="home"><label class="field"><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်" aria-label="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်"><button type="button" class="clear" aria-label="ရှင်းရန်">' + CROSS + '</button>' + GLASS + '</label><div id="results" aria-live="polite"></div></div>';
+    const input = view.querySelector('#q'), out = view.querySelector('#results'), field = view.querySelector('.field');
+    const show = () => { query = input.value; field.classList.toggle('has-q', query !== ''); out.innerHTML = resultsHTML(); };
+    const clear = () => { input.value = ''; show(); };
+    input.value = query;
+    show();
+    input.addEventListener('input', () => { show(); window.scrollTo(0, 0); });
+    view.querySelector('.clear').addEventListener('click', ev => { ev.preventDefault(); clear(); input.focus(); });
+    listKeys(input, () => out.querySelectorAll('.res a'), clear);
+    if (focus) input.focus({ preventScroll: true });
+    window.scrollTo(0, query ? homeY : 0);
+  }
+
+  const PANEL_PROMPT = '<div class="sr-prompt"><b>အဘိဓာန်တစ်အုပ်လုံးမှ ရှာပါမည်။</b>စကားလုံး သို့မဟုတ် အဓိပ္ပာယ်ကို ရိုက်ထည့်ပါ။<span>Esc ပိတ်ရန်</span></div>';
+  function panelSearchHTML(text) {
+    const r = search(text);
+    if (!r || !r.groups.length) return '<div class="sr-none">“' + esc(text.trim()) + '” ကို နမူနာတွင် မတွေ့ပါ။</div>';
+    return '<div class="words-col">' + r.groups.map(g => groupTitle(g) + '<ol class="sr">' + g.list.slice(0, LIMITS[g.kind]).map(e =>
+      '<li>' + link(e, '<span>' + nameHit(e, g, r.q) + '</span><span class="pos">' + esc(posOf(e)) + '</span>' + (g.kind === 'meaning' ? '<span class="snip">' + snippet(e, r.q) + '</span>' : '')) + '</li>').join('') + '</ol>').join('') + '</div>';
+  }
+  let cols = null;
+  function openCols() {
+    view.innerHTML = '<div class="cols"><nav class="alpha col" aria-label="အက္ခရာစဉ်"></nav>' +
+      '<aside class="panel"><div class="panel-head"><div class="panel-top"><button type="button" class="lp" aria-expanded="false" aria-controls="lgrid" aria-label="အက္ခရာ ရွေးရန်"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>' +
+      '<label class="sf">' + GLASS + '<input id="pq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ရှာရန်" aria-label="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်" aria-controls="pbody"><kbd aria-hidden="true">/</kbd><button type="button" class="sf-x" aria-label="ရှင်းရန်">' + CROSS + '</button></label></div>' +
+      '<nav class="lgrid" id="lgrid" aria-label="အက္ခရာစဉ်" hidden></nav></div><div class="panel-body" id="pbody"></div></aside><div class="entry-col"></div></div>';
+    const $ = s => view.querySelector(s);
+    cols = { el: $('.cols'), strip: $('.alpha.col'), panel: $('.panel'), body: $('#pbody'), input: $('#pq'), field: $('.sf'), grid: $('#lgrid'), pick: $('.lp'), entry: $('.entry-col'), c: undefined, current: null };
+    const { input, field, body } = cols;
+    input.value = query;
+    const x = $('.sf-x');
+    x.addEventListener('mousedown', ev => ev.preventDefault());
+    x.addEventListener('click', ev => { ev.preventDefault(); input.value = ''; showPanel(); input.focus(); });
+    cols.pick.addEventListener('click', () => setGrid(cols.grid.hidden));
+    input.addEventListener('input', () => { showPanel(); body.scrollTop = 0; });
+    input.addEventListener('focus', () => { if (!input.value.trim()) showPanel(); });
+    input.addEventListener('blur', () => { if (!input.value.trim()) showPanel(); });
+    listKeys(input, () => body.querySelectorAll('.sr a'), () => { if (input.value) { input.value = ''; showPanel(); } else input.blur(); });
+  }
+  function showPanel() {
+    const { input, field, body } = cols;
+    query = input.value;
+    field.classList.toggle('has-q', query !== '');
+    setGrid(false);
+    if (query.trim() && desktop()) body.innerHTML = panelSearchHTML(query);
+    else if (document.activeElement === input) { body.innerHTML = PANEL_PROMPT; body.scrollTop = 0; return; }
+    else body.innerHTML = cols.c != null ? wordsHTML(cols.c) : '';
+    markCurrent(true);
+  }
+  function markCurrent(center) {
+    const { body, current } = cols;
+    body.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    const a = current && body.querySelector('a[href="#' + current.id + '"]');
+    if (!a) return;
+    a.setAttribute('aria-current', 'page');
+    if (!desktop()) { if (cols.el.classList.contains('list-mode')) a.scrollIntoView({ block: 'center' }); return; }
+    const top = a.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    if (center || top < 40 || top > body.clientHeight - 60) body.scrollTop += top - body.clientHeight / 2;
+  }
+  function setGrid(open) {
+    cols.grid.hidden = !open;
+    cols.pick.setAttribute('aria-expanded', String(open));
+    cols.panel.classList.toggle('open', open);
+  }
+  function showCols(c, entry) {
+    if (!cols) openCols();
+    const newLetter = c !== cols.c;
+    const hadFocus = cols.body.contains(document.activeElement);
+    cols.current = entry || cols.current;
+    cols.el.className = 'cols ' + (entry ? 'entry-mode' : 'list-mode');
+    if (newLetter) {
+      cols.c = c;
+      cols.pick.firstElementChild.textContent = LETTERS[c] || '·';
+      cols.strip.innerHTML = cols.grid.innerHTML = lettersHTML(c);
+    }
+    if (!entry && query && desktop()) { query = ''; cols.input.value = ''; showPanel(); }
+    else if (newLetter && query.trim() && desktop() && cols.body.querySelector('.sr')) markCurrent(false);
+    else if (newLetter) showPanel();
+    else markCurrent(!entry);
+    setGrid(false);
+    const on = cols.strip.querySelector('[aria-current]');
+    if (on) cols.strip.scrollLeft = on.offsetLeft - cols.strip.clientWidth / 2 + on.offsetWidth / 2;
+    if (hadFocus && entry) { const a = cols.body.querySelector('a[aria-current]'); if (a) a.focus({ preventScroll: true }); }
+  }
+  function renderLetter(c) {
+    if (!byC.has(c)) c = [...byC.keys()].sort((a, b) => a - b)[0];
+    if (cols && cols.current && cols.current.c !== c) cols.current = null;
+    if (!cols && lastEntry && lastEntry.c === c) { openCols(); cols.current = lastEntry; }
+    showCols(c, null);
+    cols.entry.innerHTML = '<p class="note wait">စကားလုံးတစ်လုံးကို ရွေးပါ။</p>';
+    cols.entry.scrollTop = 0;
+    document.title = LETTERS[c] + ' · ' + TITLE;
+  }
+  let lastEntry = null;
+  function renderEntry(e) {
+    lastEntry = e;
+    showCols(e.c, e);
+    const prev = E[e.i - 1], next = E[e.i + 1];
+    const step = (t, rel, key, inner) => '<a href="#' + t.id + '" rel="' + rel + '"' + (rel === 'next' ? ' class="r"' : '') + ' aria-keyshortcuts="' + key + '">' + inner + '</a>';
+    const pn = '<div class="pn">' + (prev ? step(prev, 'prev', 'ArrowUp', '<i>‹</i><span>' + hw(prev) + '</span>') : '<span></span>') + (next ? step(next, 'next', 'ArrowDown', '<span>' + hw(next) + '</span><i>›</i>') : '') + '</div>';
+    cols.entry.innerHTML = '<div class="entry-inner">' + (e.c != null ? '<a class="tolist" href="#l-' + e.c + '">' + esc(LETTERS[e.c]) + ' · ' + esc(e.syl) + '</a>' : '') +
+      '<nav class="pn-top" aria-label="ရှေ့ · နောက် စကားလုံး">' + pn + '</nav>' + entryHTML(e) + backlinksHTML(e) +
+      '<p class="note">' + esc(placeOf(e)) + '</p></div>';
+    cols.entry.scrollTop = 0;
+    document.title = e.headword + ' · ' + TITLE;
+    const cites = cols.entry.querySelectorAll('button.cite');
+    cites.forEach(btn => btn.addEventListener('click', () => {
+      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      cites.forEach(b => { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.innerHTML = ''; });
+      if (wasOpen) return;
+      btn.setAttribute('aria-expanded', 'true');
+      btn.nextElementSibling.innerHTML = workHTML(btn.dataset.work);
+    }));
+  }
+
+  document.addEventListener('click', ev => { if (cols && !cols.grid.hidden && !ev.target.closest('.panel-head')) setGrid(false); });
+  document.addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+    const open = cols && !cols.grid.hidden;
+    if (ev.key === 'Escape' && open) { setGrid(false); cols.pick.focus(); return; }
+    if (ev.target.closest('input, textarea, select, [contenteditable]')) return;
+    if ((ev.key === 'ArrowUp' || ev.key === 'ArrowDown') && !open) {
+      const step = view.querySelector('.pn-top a[rel="' + (ev.key === 'ArrowUp' ? 'prev' : 'next') + '"]');
+      if (step) { ev.preventDefault(); location.hash = step.getAttribute('href'); }
+      return;
+    }
+    const input = view.querySelector(cols ? '#pq' : '#q');
+    if (ev.key === '/' && input && desktop()) { ev.preventDefault(); input.focus(); input.select(); }
+  });
+
+  let lastKind = '', wantFocus = false;
+  const navHome = document.getElementById('nav-home'), navBrowse = document.getElementById('nav-browse');
+  navHome.addEventListener('click', () => {
+    wantFocus = true;
+    const input = view.querySelector('#q');
+    if (input) { input.focus(); wantFocus = false; }
+  });
+  window.addEventListener('scroll', () => { if (lastKind === 'home' && !cols) homeY = window.scrollY; }, { passive: true });
+  function route() {
+    const h = location.hash.slice(1);
+    if (!byId.has(h) && byId.has(D.redirects[h])) { location.replace('#' + D.redirects[h]); return; }
+    const entry = byId.get(h), letter = h.match(/^l-(\d+)$/) || (h === 'browse' ? ['', '0'] : null);
+    const kind = entry ? 'entry' : letter ? 'letter' : 'home';
+    const from = lastKind;
+    lastKind = kind;
+    if (kind !== 'home') window.scrollTo(0, 0);
+    document.body.classList.toggle('in-cols', kind !== 'home');
+    navBrowse.removeAttribute('aria-current');
+    navHome.removeAttribute('aria-current');
+    if (entry) renderEntry(entry);
+    else if (letter) { renderLetter(+letter[1]); navBrowse.setAttribute('aria-current', 'page'); }
+    else {
+      cols = null;
+      document.title = TITLE;
+      renderHome(wantFocus || (desktop() && from !== ''));
+      navHome.setAttribute('aria-current', 'page');
+    }
+    wantFocus = false;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
