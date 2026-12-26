@@ -28,9 +28,9 @@ git tag 2026.12.26
 git push origin 2026.12.26
 ```
 
-GitHub builds the files, writes the list of changes since the last version, and makes the release. With Hugging Face set up, it uploads the same version there.
+GitHub builds the files and uploads them to Hugging Face, and makes a public GitHub release when those are on.
 
-**Releases are off** until the repository variable `DATASET_RELEASE` is `on`. Leave it off until the rights to the text are cleared.
+**Public releases are off** until the repository variable `DATASET_RELEASE` is `on`. Leave it off until the rights to the text are cleared. Until then, uploads only go to a private Hugging Face dataset; a public one is refused.
 
 ## Undo
 
@@ -65,4 +65,4 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-test.txt && .v
 2. Settings → Branches: protect `main` and require the **check** job.
 3. Issues → Labels: add a label named `undo`.
 4. For dataset releases, once the rights are cleared: Settings → Secrets and variables → Actions → Variables, add `DATASET_RELEASE` = `on`. Update the licence in `README.md` and `tools/dataset_card.md`.
-5. For Hugging Face: create the dataset there (private at first), add the variable `HF_DATASET` = `organization/name`, and the secret `HF_TOKEN`, a token that can write to that dataset only.
+5. For Hugging Face: add the variable `HF_DATASET` = `organization/name` and the secret `HF_TOKEN`, a token that can write to that organization's repositories. The first upload creates the dataset as private.

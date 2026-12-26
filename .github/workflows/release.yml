@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    if: vars.DATASET_RELEASE == 'on'
+    if: vars.DATASET_RELEASE == 'on' || vars.HF_DATASET != ''
     uses: ./.github/workflows/check.yml
 
   release:
@@ -38,6 +38,7 @@ jobs:
       - run: pip install -r requirements-release.txt
       - run: python tools/build_release.py "$VERSION"
       - name: Publish on GitHub
+        if: vars.DATASET_RELEASE == 'on'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$VERSION" dist/release/files/* --verify-tag --title "$VERSION" --notes-file dist/release/notes.md
@@ -46,4 +47,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_DATASET: ${{ vars.HF_DATASET }}
-        run: python tools/upload_huggingface.py "$VERSION" --dataset "$HF_DATASET"
+          PUBLIC_ALLOWED: ${{ vars.DATASET_RELEASE == 'on' && '--public-allowed' || '' }}
+        run: python tools/upload_huggingface.py "$VERSION" --dataset "$HF_DATASET" ${PUBLIC_ALLOWED:+"$PUBLIC_ALLOWED"}
