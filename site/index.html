@@ -63,6 +63,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .top a.nav:hover, .top button:hover { color: var(--ink); }
 main { padding-top: 22px; padding-bottom: 72px; min-height: 70vh; }
 .note { font: 400 12.5px/1.9 var(--sans); color: var(--muted); }
+.credit a { text-decoration: underline; text-underline-offset: 3px; }
+.credit a:hover { color: var(--accent); }
 .bottom { border-top: 1px solid var(--hair); padding-top: 10px; padding-bottom: 28px; }
 
 .home { max-width: 640px; margin: 0 auto; }
@@ -156,7 +158,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
 .tolist i { font-style: normal; }
 .tolist:hover { color: var(--accent); }
 @media (max-width: 759px) {
-  body.in-cols .bottom { display: none; }
+  body.in-cols:has(.entry-mode) .bottom, body.in-cols #proto-note { display: none; }
   .alpha.col { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--hair); margin: -22px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 0 var(--gr) 0 var(--gl); height: 46px; align-items: center; }
   .alpha.col::-webkit-scrollbar { display: none; }
   .alpha.col { display: flex; }
@@ -228,7 +230,10 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
     <button id="theme" type="button" aria-label="အလင်း / အမှောင် ပြောင်းရန်"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button>
   </header>
   <main id="view" tabindex="-1"><p class="note wait">ဖွင့်နေသည် …</p></main>
-  <footer class="bottom note" id="proto-note"></footer>
+  <footer class="bottom note">
+    <p id="proto-note"></p>
+    <p class="credit">မူရင်း – မြန်မာစာအဖွဲ့၊ မြန်မာအဘိဓာန် (အကျဉ်းချုပ်)၊ ၁၉၇၈–၁၉၈၀ · <a href="https://github.com/cpe-nlp-lab/abhidan/blob/main/data/LICENSE.md#မူပိုင်ခွင့်နှင့်-အသုံးပြုခွင့်လိုင်စင်">မူပိုင်ခွင့်</a></p>
+  </footer>
 </div>
 <script>
 (async function () {
@@ -340,6 +345,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
     if (last && last.m === e.m && last.syl === e.syl) last.words.push(e);
     else groups.push({ m: e.m, syl: e.syl, words: [e] });
   });
+  const CREDIT = '<div class="note">' + document.querySelector('.credit').outerHTML + '</div>';
   document.getElementById('proto-note').textContent =
     'စမ်းသပ်ပုံစံ · နမူနာ စာမျက်နှာ ' + my(D.pages) + ' မျက်နှာမှ စကားလုံး ' + my(E.length) + ' လုံးသာ ပါသည်။';
 
@@ -618,7 +624,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
     if (cols && cols.current && cols.current.c !== c) cols.current = null;
     if (!cols && lastEntry && lastEntry.c === c) { openCols(); cols.current = lastEntry; }
     showCols(c, null);
-    cols.entry.innerHTML = '<p class="note wait">စကားလုံးတစ်လုံးကို ရွေးပါ။</p>';
+    cols.entry.innerHTML = '<p class="note wait">စကားလုံးတစ်လုံးကို ရွေးပါ။</p>' + CREDIT;
     cols.entry.scrollTop = 0;
     document.title = LETTERS[c] + ' · ' + TITLE;
   }
@@ -631,7 +637,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
     const pn = '<div class="pn">' + (prev ? step(prev, 'prev', 'ArrowUp', '<i>‹</i><span>' + hw(prev) + '</span>') : '<span></span>') + (next ? step(next, 'next', 'ArrowDown', '<span>' + hw(next) + '</span><i>›</i>') : '') + '</div>';
     cols.entry.innerHTML = '<div class="entry-inner">' + (e.c != null ? '<a class="tolist" href="#l-' + e.c + '">' + esc(LETTERS[e.c]) + ' · ' + esc(e.syl) + '</a>' : '') +
       '<nav class="pn-top" aria-label="ရှေ့ · နောက် စကားလုံး">' + pn + '</nav>' + entryHTML(e) + backlinksHTML(e) +
-      '<p class="note">' + esc(placeOf(e)) + '</p></div>';
+      '<p class="note">' + esc(placeOf(e)) + '</p>' + CREDIT + '</div>';
     cols.entry.scrollTop = 0;
     document.title = e.headword + ' · ' + TITLE;
     const cites = cols.entry.querySelectorAll('button.cite');

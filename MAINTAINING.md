@@ -64,5 +64,5 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-test.txt && .v
 1. Settings → Pages → Source: **GitHub Actions**.
 2. Settings → Branches: protect `main` and require the **check** job.
 3. Issues → Labels: add a label named `undo`.
-4. For dataset releases, once the rights are cleared: Settings → Secrets and variables → Actions → Variables, add `DATASET_RELEASE` = `on`. Update the licence in `README.md` and `tools/dataset_card.md`.
+4. For dataset releases, once the rights are cleared: Settings → Secrets and variables → Actions → Variables, add `DATASET_RELEASE` = `on`. Extend the licence to the dictionary text, as far as the permission allows, in `data/LICENSE.md`, `README.md` and `tools/dataset_card.md`.
 5. For Hugging Face: add the variable `HF_DATASET` = `organization/name` and the secret `HF_TOKEN`, a token that can write to that organization's repositories. The first upload creates the dataset as private.
