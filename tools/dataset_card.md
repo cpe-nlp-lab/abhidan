@@ -28,7 +28,7 @@ A Burmese-to-Burmese dictionary as structured data, read from scans of the five 
 ```python
 from datasets import load_dataset
 
-words = load_dataset("cpe-nlp-lab/abhidan", "entries", split="train", revision="{{VERSION}}")
+words = load_dataset("cpe-kmutt-nlp/abhidan", "entries", split="train", revision="{{VERSION}}")
 ```
 
 ## What it covers
