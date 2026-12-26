@@ -3,7 +3,8 @@ pretty_name: Myanmar Abhidan
 language:
 - my
 license: other
-license_name: not-cleared
+license_name: cc-by-nc-4.0-except-dictionary-text
+license_link: https://github.com/cpe-nlp-lab/abhidan/blob/main/data/LICENSE.md
 size_categories:
 - {{SIZE}}
 tags:
@@ -81,7 +82,9 @@ Please report mistakes as [GitHub issues](https://github.com/cpe-nlp-lab/abhidan
 
 ## Licence
 
-The rights to the dictionary text have not been cleared. No licence to reuse it is given.
+The CPE NLP Lab's own work on this dataset (its structure, field markup, links, IDs and review labels) is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+The dictionary text itself comes from the printed book. Its rights have not been cleared, so this licence does not cover it.
 
 ## Citation
 

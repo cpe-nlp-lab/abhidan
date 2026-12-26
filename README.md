@@ -12,6 +12,6 @@ Found a mistake? Please open an issue with the word, its volume and its page. Th
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The fonts are under the [SIL Open Font License](site/fonts/OFL.txt). The dictionary text in `data/` is not covered by either: its rights have not been cleared, and no licence to reuse it is given.
+The code is under the [MIT licence](LICENSE). The fonts are under the [SIL Open Font License](site/fonts/OFL.txt). The lab's own work on the data is under [CC BY-NC 4.0](data/LICENSE.md). The dictionary text itself is not covered by any of these: its rights have not been cleared.
 
 To run it yourself or publish an update, see [MAINTAINING.md](MAINTAINING.md).
