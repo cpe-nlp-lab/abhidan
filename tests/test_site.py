@@ -1,6 +1,7 @@
 import functools
 import http.server
 import json
+import re
 import threading
 
 import pytest
@@ -94,3 +95,12 @@ def test_own_fonts_are_used(page, address):
     expect(page.locator(".alpha a").first).to_be_visible()
     loaded = page.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))")
     assert any("Serif" in family for family in loaded) and any("Sans" in family for family in loaded)
+
+
+def test_every_page_credits_the_source(page, address):
+    for place in ("", "#l-0", f"#{DATA.entries[0]['id']}"):
+        page.goto(f"{address}{place}")
+        credit = page.locator(".credit:visible")
+        expect(credit).to_have_count(1)
+        expect(credit).to_contain_text("မြန်မာစာအဖွဲ့")
+        expect(credit.locator("a")).to_have_attribute("href", re.compile(r"/data/LICENSE\.md#"))
