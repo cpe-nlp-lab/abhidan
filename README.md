@@ -10,8 +10,15 @@ It holds a sample of the dictionary for now; `data/coverage.json` lists the page
 
 Found a mistake? Please open an issue with the word, its volume and its page. The files in `data/` are generated, so changes made to them here would be overwritten.
 
-## Licence
+## License and copyright
 
-The code is under the [MIT licence](LICENSE). The fonts are under the [SIL Open Font License](site/fonts/OFL.txt). The lab's own work on the data is under [CC BY-NC 4.0](data/LICENSE.md). The dictionary text itself is not covered by any of these: its rights have not been cleared.
+The dictionary is the work of the Myanmar Language Commission (မြန်မာစာအဖွဲ့), published 1978–1980. Its content remains the property of its copyright holders, who have not yet authorized its release, and this project claims no ownership of it.
+
+| Part | License |
+|---|---|
+| Original dictionary content | None given yet; see the [full statement](data/LICENSE.md) |
+| The project's own work on the data | [CC BY-NC 4.0](data/LICENSE.md) |
+| Code | [MIT](LICENSE) |
+| Fonts | [SIL Open Font License](site/fonts/OFL.txt) |
 
 To run it yourself or publish an update, see [MAINTAINING.md](MAINTAINING.md).
