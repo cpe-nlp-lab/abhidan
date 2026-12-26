@@ -12,6 +12,8 @@ Found a mistake? Please open an issue with the word, its volume and its page. Th
 
 ## License and copyright
 
+[မြန်မာဘာသာဖြင့် ဖတ်ရန်](data/LICENSE.md#မူပိုင်ခွင့်နှင့်-အသုံးပြုခွင့်လိုင်စင်)
+
 The dictionary is the work of the Myanmar Language Commission (မြန်မာစာအဖွဲ့), published 1978–1980. Its content remains the property of its copyright holders, who have not yet authorized its release, and this project claims no ownership of it.
 
 | Part | License |

@@ -82,6 +82,8 @@ Please report mistakes as [GitHub issues](https://github.com/cpe-nlp-lab/abhidan
 
 ## License and copyright
 
+[မြန်မာဘာသာဖြင့် ဖတ်ရန်](https://github.com/cpe-nlp-lab/abhidan/blob/main/data/LICENSE.md#မူပိုင်ခွင့်နှင့်-အသုံးပြုခွင့်လိုင်စင်)
+
 This dataset is derived from the five-volume *Concise Myanmar Dictionary* (မြန်မာအဘိဓာန် အကျဉ်းချုပ်), originally compiled and published between 1978 and 1980 by the Myanmar Language Commission (မြန်မာစာအဖွဲ့), Ministry of Education, Myanmar.
 
 This digitization initiative aims to preserve Myanmar linguistic heritage, improve digital accessibility, and support natural language processing research and technological development.
