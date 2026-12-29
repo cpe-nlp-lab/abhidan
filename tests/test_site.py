@@ -104,3 +104,39 @@ def test_every_page_credits_the_source(page, address):
         expect(credit).to_have_count(1)
         expect(credit).to_contain_text("မြန်မာစာအဖွဲ့")
         expect(credit.locator("a")).to_have_attribute("href", re.compile(r"/data/LICENSE\.md#"))
+
+
+@pytest.mark.parametrize("name", ["how-it-works", "progress"])
+def test_project_page_opens_from_the_footer(page, address, name):
+    page.goto(address)
+    page.locator(f'footer a[href="{name}/"]').click()
+    expect(page.locator("h1")).to_be_visible()
+    assert page.url == f"{address}{name}/"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('a[href="../"]').click()
+    expect(page.locator("#q")).to_be_visible()
+
+
+def test_progress_shares_cover_every_entry(page, address):
+    page.goto(f"{address}progress/")
+    shares = [float(text.rstrip("%")) for text in page.locator(".key b").all_text_contents()]
+    assert sum(shares) == pytest.approx(100, abs=0.2)
+    assert page.locator("#g i").count() == 100
+
+
+@pytest.mark.parametrize("name", ["how-it-works", "progress"])
+def test_project_page_keeps_the_chosen_theme(page, address, name):
+    page.emulate_media(color_scheme="light")
+    page.goto(address)
+    page.locator("#theme").click()
+    page.goto(f"{address}{name}/")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    page.locator("#theme").click()
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+
+
+def test_home_page_has_one_main_heading(page, address):
+    page.goto(address)
+    expect(page.locator("h1")).to_have_text("မြန်မာအဘိဓာန်")

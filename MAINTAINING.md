@@ -49,6 +49,10 @@ Edit `site/index.html`, then:
 .venv/bin/python tools/build_site.py && .venv/bin/python -m http.server 8160 -d dist/site
 ```
 
+## Update the progress numbers
+
+`site/progress/index.html` is a dated snapshot. After reviewers' answers are applied in the private repository, change the numbers and the date together in a pull request. Show totals only, never a reviewer's own numbers.
+
 ## Run the checks
 
 ```bash

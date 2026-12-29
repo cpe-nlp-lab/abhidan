@@ -65,7 +65,8 @@ main { padding-top: 22px; padding-bottom: 72px; min-height: 70vh; }
 .note { font: 400 12.5px/1.9 var(--sans); color: var(--muted); }
 .credit a { text-decoration: underline; text-underline-offset: 3px; }
 .credit a:hover { color: var(--accent); }
-.bottom { border-top: 1px solid var(--hair); padding-top: 10px; padding-bottom: 28px; }
+.bottom { border-top: 1px solid var(--hair); padding-top: 10px; padding-bottom: 28px; font-size: 14px; }
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .home { max-width: 640px; margin: 0 auto; }
 .field { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--ink); color: var(--muted); }
@@ -232,6 +233,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
   <main id="view" tabindex="-1"><p class="note wait">ဖွင့်နေသည် …</p></main>
   <footer class="bottom note">
     <p id="proto-note"></p>
+    <p><a href="how-it-works/">ပြုလုပ်ပုံ</a> · <a href="progress/">စစ်ဆေးပြီးစီးမှု</a></p>
     <p class="credit">မူရင်း – မြန်မာစာအဖွဲ့၊ မြန်မာအဘိဓာန် (အကျဉ်းချုပ်)၊ ၁၉၇၈–၁၉၈၀ · <a href="https://github.com/cpe-nlp-lab/abhidan/blob/main/data/LICENSE.md#မူပိုင်ခွင့်နှင့်-အသုံးပြုခွင့်လိုင်စင်">မူပိုင်ခွင့်</a></p>
   </footer>
 </div>
@@ -535,7 +537,7 @@ button.cite:hover, button.cite[aria-expanded="true"] { color: var(--ink); }
     });
   }
   function renderHome(focus) {
-    view.innerHTML = '<div class="home"><label class="field"><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်" aria-label="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်"><button type="button" class="clear" aria-label="ရှင်းရန်">' + CROSS + '</button>' + GLASS + '</label><div id="results" aria-live="polite"></div></div>';
+    view.innerHTML = '<div class="home"><h1 class="unseen">' + esc(TITLE) + '</h1><label class="field"><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်" aria-label="စကားလုံး သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်"><button type="button" class="clear" aria-label="ရှင်းရန်">' + CROSS + '</button>' + GLASS + '</label><div id="results" aria-live="polite"></div></div>';
     const input = view.querySelector('#q'), out = view.querySelector('#results'), field = view.querySelector('.field');
     const show = () => { query = input.value; field.classList.toggle('has-q', query !== ''); out.innerHTML = resultsHTML(); };
     const clear = () => { input.value = ''; show(); };
