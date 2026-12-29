@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How we turn a scanned dictionary into text</title>
+<script>try{const t=localStorage.getItem("abhidan-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="description" content="How scanned pages of the Myanmar dictionary become checked text, step by step.">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face { font-family: "Libre Franklin"; font-weight: 400; font-display: swap; src: url(../fonts/libre-franklin-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 600; font-display: swap; src: url(../fonts/libre-franklin-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 800; font-display: swap; src: url(../fonts/libre-franklin-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 400; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 600; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-600-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121315);--ink:light-dark(#16181c,#eceef0);--soft:light-dark(#5a5f6e,#a9aebd);--line:light-dark(#d6d0c6,#43413d);--tint:light-dark(#e8eeff,#1a2340);--blue:light-dark(#1f4fc4,#97b4ff);--field:light-dark(#f4f5f7,#1f2228);--red:light-dark(#b85a00,#ffb155);--on:light-dark(#fff,#121315);--deep:#1f4fc4;--hot:#b85a00;--stage:#f8e8cd;--card:#e8eeff;--col:#0a7d3c;--e:cubic-bezier(.6,0,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}.end a{color:inherit}#theme circle{fill:none}#ct{font-size:20px;line-height:1.3;letter-spacing:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin","Noto Sans Myanmar",system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}header>*,section>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.015em}h3{font-size:20px;line-height:1.3;font-weight:800}
+.lead{margin-top:12px}.lead span{display:block;max-width:64ch}
+button{font:600 15px/1.2 "Libre Franklin",sans-serif;cursor:pointer;min-height:44px;border-radius:12px;transition:background .25s,border-color .25s,color .25s}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--field);color:var(--ink)}header :focus-visible{outline-color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.ib{position:relative;flex:none;width:44px;height:44px;border-radius:50%;font-size:14px;border:1px solid color-mix(in srgb,currentColor 26%,transparent);background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;padding:0;display:inline-grid;place-items:center}.ib svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;fill:currentColor}.ib:hover{background:color-mix(in srgb,currentColor 18%,transparent);border-color:color-mix(in srgb,currentColor 50%,transparent)}.ib::after{content:attr(aria-label);position:absolute;top:calc(100% + 6px);right:0;z-index:5;padding:6px 11px;border-radius:8px;background:#000;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none}.ib:focus-visible::after{opacity:1;visibility:visible}@media(hover:hover){.ib:hover::after{opacity:1;visibility:visible}}#sp .ib::after{right:auto;left:0}#sp[hidden]{display:none}
+
+#stage{position:relative;container-type:inline-size;aspect-ratio:16/8.6;margin-top:28px;background:var(--stage);color:#14161c;overflow:hidden;border-radius:16px}
+#stage>*{position:absolute;transition:left .9s var(--e),top .9s var(--e),width .9s var(--e),height .9s var(--e),opacity .6s,transform .9s var(--e)}
+#pg{left:32%;top:4%;width:32%;background:#fff;box-shadow:0 10px 30px color-mix(in srgb,var(--deep) 20%,transparent)}#pg img,#st img,#hw img{display:block;width:100%;height:auto}
+#pg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pg rect{fill:none;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--e)}
+#pg .tk{stroke:var(--hot);stroke-width:9;opacity:0;transition:opacity .25s}
+.s1 #pg rect,.s2 #pg rect{stroke-dashoffset:0}.s1 #pg .tk,.s2 #pg .tk{opacity:1}
+.s0 #pg{transform:rotate(-3deg)}
+#cut{fill:color-mix(in srgb,var(--hot) 18%,transparent);stroke:var(--hot)!important;opacity:0;transition:opacity .4s!important;stroke-dashoffset:0!important}.s2 #cut{opacity:1}
+#st{left:52%;top:9%;width:14%;opacity:0;background:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--deep) 20%,transparent)}
+.r{width:43%;padding:1.4cqw 1.8cqw;background:#fff;opacity:0;font-size:clamp(14px,1.75cqw,22px);line-height:1.9;border-radius:12px}
+#hw{left:44.5%;top:38.38%;width:3.47%;opacity:0;background:#fff;outline:3px solid var(--hot)}
+.r span{font-size:clamp(28px,4.4cqw,48px);line-height:1.7}.r b{display:block;font:600 clamp(13px,1.2cqw,15px)/1.4 "Libre Franklin",sans-serif;color:#5a5f6e}
+.r span{display:inline-block;clip-path:inset(-20% 0 -20% 0)}.r mark{background:none;color:inherit;border-radius:7px;padding:.1em .15em .3em;transition:background .4s,color .4s}
+#r1{left:5%;top:54%}#r2{left:52%;top:54%}
+.s3 .r span{animation:w 2.6s steps(26) .7s both}@keyframes w{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+#wall{left:50%;top:50%;height:44%;border-left:3px dashed var(--deep);opacity:0}
+#wl{left:36%;width:28%;top:44%;text-align:center;font-size:clamp(13px,1.4cqw,16px);font-weight:600;color:var(--deep);opacity:0}
+#cd{left:27%;top:5%;width:46%;height:90%;background:#fff;border:2px solid var(--deep);border-radius:16px;opacity:0;transform:scale(.94)}
+.tag{padding:1cqw 1.3cqw;background:#14161c;color:#fff;border-radius:12px;font-size:clamp(13px,1.4cqw,16px);line-height:1.4;opacity:0;width:19%}
+.tag b{display:block}#j1{left:3%;top:52%;transform:translateX(-30px)}#j2{left:78%;top:52%;transform:translateX(30px)}
+.pp{background:var(--deep)}#p1{left:3%;top:75%;transform:translateX(-30px)}#p2{left:78%;top:75%;transform:translateX(30px)}
+#en{left:19%;top:17%;width:62%;background:#fff;border-radius:16px;padding:3cqw;opacity:0;transform:translateY(40px);font-size:clamp(14px,1.8cqw,22px);line-height:1.8}
+#en strong{display:block;font:600 clamp(24px,3.6cqw,44px)/1.6 "Noto Sans Myanmar",sans-serif}#en dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 20px}#en dt{font-size:clamp(13px,1.3cqw,15px);color:#5a5f6e;line-height:2.4}#en dd{margin:0}
+#ok{display:inline-block;margin-top:14px;padding:6px 14px;background:var(--deep);color:#fff;font-weight:600;font-size:clamp(13px,1.4cqw,16px);border-radius:999px}
+.s2 #pg{left:4%;top:7%;width:29%}.s3 #pg,.s4 #pg,.s5 #pg,.s6 #pg,.s7 #pg{left:-40%;top:7%;width:29%;opacity:0}
+.s2 #st,.s3 #st,.s4 #st,.s5 #st,.s6 #st,.s7 #st{left:38%;top:36%;width:57%}.s2 #st{opacity:1}
+.s2 #hw{opacity:1;transition:opacity .4s 1.3s}.s3 #hw,.s4 #hw{left:39.5%;top:7%;width:21%;opacity:1;outline-color:#0000}.s5 #hw,.s6 #hw,.s7 #hw{left:40.25%;top:10%;width:19.5%;outline-color:#0000}.s5 #hw,.s6 #hw{opacity:1}
+.s3 .r,.s4 .r,.s5 .r,.s6 .r{opacity:1}
+.s4 #r1{left:22%;top:52%;width:27%}.s4 #r2{left:51%;top:52%;width:27%}
+.s4 mark,.s5 mark,.s6 mark{background:var(--hot);color:#fff}.s4 .r span{color:#7b8090}.s4 mark{color:#fff}
+.s5 .r,.s6 .r,.s7 .r{background:var(--card)}.s5 #r1,.s6 #r1,.s7 #r1{left:29%;top:52%;width:20.5%}.s5 #r2,.s6 #r2,.s7 #r2{left:50.5%;top:52%;width:20.5%}
+.s6 #r2 mark{background:var(--deep);transition-delay:.9s}.s6 #r1{background:#eceef2}.s6 #r1 mark{background:#5a5f6e}.s6 #r2{box-shadow:0 0 0 4px var(--deep);transition-delay:.9s}
+.s3 #wall,.s3 #wl{opacity:1}.s5 #cd,.s6 #cd{opacity:1;transform:none}
+.s5 #j1,.s5 #j2,.s6 #j1,.s6 #j2{opacity:1;transform:none;transition-delay:.7s}.s6 #j1,.s6 #j2{transition-delay:0s}.s6 #p1,.s6 #p2{opacity:1;transform:none;transition-delay:.5s}
+.s7 #en{opacity:1;transform:none;transition-delay:.3s}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:start;margin-top:18px;min-height:92px}.cap p{margin-top:4px;max-width:66ch}
+.ctl{display:flex;gap:8px}.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
+.dots button{border:0;border-top:4px solid color-mix(in srgb,currentColor 35%,transparent);background:none;color:inherit;padding:8px 0 0;text-align:left;font-weight:400;font-size:14px;border-radius:0;align-items:start}.dots [aria-current=step]{border-color:currentColor;font-weight:800}
+.note{font-size:14px;margin-top:14px}
+
+.vs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin-top:24px}.vs button{flex:1 0 116px;text-align:left;padding:10px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.vs span{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:2px}.vs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}.vs [aria-pressed=true] span{color:var(--on)}
+.vt{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-top:18px;min-height:78px}.vt p{max-width:66ch}
+#map{position:relative;margin-top:10px;height:430px}#map svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
+#map path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round}#map path.by{stroke:var(--blue);stroke-dasharray:.1 6;stroke-width:2.2}#map path.gl{stroke:var(--soft);stroke-dasharray:.1 6;stroke-width:2.2}
+#map .grp{fill:var(--tint);stroke:var(--line)}#map text{font-size:13px;fill:var(--soft)}
+.n{position:absolute;transform:translate(-50%,-50%);transition:left .8s var(--e),top .8s var(--e),opacity .5s,background .3s,border-color .3s;width:92px;min-height:58px;padding:6px;border:1px solid color-mix(in srgb,var(--ink) 45%,var(--bg));background:var(--bg);color:var(--ink);font-size:14px;line-height:1.2}
+.n.new{border-color:var(--blue);color:var(--on);background:var(--blue)}#map:not(.rdy) .n{transition:none}.n.off{opacity:0;pointer-events:none;visibility:hidden;transition:left .8s,top .8s,opacity .5s,visibility 0s .5s}.n[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nt{background:var(--tint);padding:20px 24px;margin-top:14px;min-height:104px;border-radius:16px}.nt p{margin-top:4px;max-width:76ch}
+#words{padding-block:26px 0;font-size:14px;line-height:1.45}#words h2{font-size:14px;letter-spacing:0;font-weight:600;color:var(--soft)}#words dl{margin-top:10px;margin-bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 28px;border-top:1px solid var(--line);padding-top:12px}#words dt{font-weight:600}#words dd{margin:0;color:var(--soft)}@media(max-width:860px){#words dl{grid-template-columns:minmax(0,1fr);gap:6px}#words dl div{display:grid;grid-template-columns:122px minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px;font-size:14px;color:var(--soft)}.key i{display:inline-block;vertical-align:-2px;margin-right:8px;width:12px;height:16px;border-radius:3px;background:var(--blue)}.key i.c{background:var(--ink);width:18px;height:12px;vertical-align:0}.key i.g{border-radius:50%;width:12px;height:12px;background:none;border:2px solid var(--soft)}
+
+.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 56px;margin-top:38px}.m h3{margin-top:16px}.m p{margin-top:6px;max-width:58ch}
+.m svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:16px}.m text{font:600 17px "Noto Sans Myanmar","Libre Franklin",sans-serif;fill:var(--ink)}.m .sm{font-size:15px;font-weight:400;fill:var(--soft)}.m .w{fill:var(--on)}
+.bx{fill:var(--tint)}.bl{fill:var(--blue)}.rd{fill:var(--red)}.ol{fill:none;stroke:var(--red);stroke-width:2.5}.ln{stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#methods{background:var(--tint)}
+.g{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.m svg *{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:var(--e);animation-play-state:paused}.m.on svg *{animation-play-state:running}
+.still .m svg *{animation-play-state:paused!important}
+.a-scan{animation-name:scan}@keyframes scan{0%{transform:translateX(-330px);opacity:0}6%{transform:translateX(-330px);opacity:1}62%,88%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a-late{animation-name:late}@keyframes late{0%,58%{opacity:0}68%,88%{opacity:1}97%,100%{opacity:0}}
+.a-mid{animation-name:mid}@keyframes mid{0%,32%{opacity:0}42%,88%{opacity:1}97%,100%{opacity:0}}
+.a-slot{animation-name:slot}@keyframes slot{0%,45%{transform:none}65%,86%{transform:translate(0,116px)}100%{transform:none}}
+.a-up{animation-name:up}@keyframes up{0%,45%{transform:none}65%,86%{transform:translate(0,-58px)}100%{transform:none}}
+.a-beam{animation-name:beam}@keyframes beam{0%{transform:none;opacity:0}6%{transform:none;opacity:1}50%,88%{transform:translateX(318px);opacity:1}97%,100%{transform:translateX(318px);opacity:0}}
+.a-c{animation-name:cc}@keyframes cc{0%,22%{transform:translate(var(--x),var(--y))}52%,82%{transform:none}100%{transform:translate(var(--x),var(--y))}}
+.a-gate{animation-name:gate}@keyframes gate{0%{transform:translateX(-400px);opacity:0}5%{transform:translateX(-400px);opacity:1}30%,45%{transform:translateX(-215px)}72%,88%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a-back{animation-name:back}@keyframes back{0%{transform:translateX(-60px);opacity:0}5%{transform:translateX(-60px);opacity:1}35%,50%{transform:translateX(125px)}75%,88%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a-door{animation-name:door}@keyframes door{0%,44%{transform:none}54%,72%{transform:translateY(-62px)}84%,100%{transform:none}}
+.a-in1{animation-name:in1}@keyframes in1{0%,3%{transform:translateX(-60px);opacity:0}20%,88%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a-in2{animation-name:in2}@keyframes in2{0%,3%{transform:translateX(60px);opacity:0}20%,88%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+.a-ghost{animation-name:gh}@keyframes gh{0%,45%{opacity:.25}58%,86%{opacity:1}100%{opacity:.25}}
+.a-off{animation-name:of}@keyframes of{0%,62%{transform:none;opacity:1}78%,86%{transform:translateY(70px);opacity:0}100%{transform:none;opacity:1}}
+}
+.a-off{opacity:.25}
+.end{background:var(--field);color:var(--ink)}.end p{margin-top:12px;font-size:18px;max-width:1240px}.end p span{display:block;max-width:66ch}
+.fg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 40px;margin-top:40px}.fg h3{padding-top:14px}
+#faq details{border-top:1px solid var(--line)}#faq details:last-child{border-bottom:1px solid var(--line)}
+#faq summary{cursor:pointer;padding:14px 36px 14px 0;font-weight:600;font-size:17px;list-style:none;position:relative}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:22px;font-weight:400;color:var(--blue)}#faq [open]>summary::after{content:"\2212"}
+.fa .fn{font-size:14px;color:var(--soft)}#words a{color:var(--blue);text-underline-offset:3px}.fa a{color:var(--blue);text-underline-offset:3px}.fa{padding:0 0 20px;max-width:68ch}.fa p+p,.fa table+p,.fa p+table{margin-top:10px}.fa ul{margin:0;padding-left:20px}.fa li+li{margin-top:5px}
+.fa table{border-collapse:collapse;width:100%}.fa th,.fa td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.fa td+td{white-space:nowrap}.fa th{font-size:14px;font-weight:600;color:var(--soft)}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ms{grid-template-columns:minmax(0,1fr)}.dots button{font-size:13px}.n{width:82px;min-height:50px;font-size:13px;padding:4px}}
+@media(max-width:640px){
+#stage{aspect-ratio:3/4.1}.cap{grid-template-columns:minmax(0,1fr);min-height:190px;align-content:start}.dots span{display:none}.dots button{min-height:30px}
+#pg{left:14%;width:70%;top:5%}#st{left:50%;top:9%;width:32%}.s2 #pg{left:30%;top:3%;width:40%}.s2 #st,.s3 #st,.s4 #st,.s5 #st,.s6 #st,.s7 #st{left:4%;top:58%;width:92%}#hw{left:14.49%;top:59.53%;width:5.61%}
+.s3 #hw,.s4 #hw{left:30%;top:4%;width:40%}.s5 #hw,.s6 #hw,.s7 #hw{left:31.5%;top:5%;width:37%}.r{width:90%;padding:8px 14px}#r1{left:5%;top:36%}#r2{left:5%;top:68%}#wall{left:5%;top:62%;width:90%;height:0;border-left:0;border-top:3px dashed var(--deep)}#wl{left:5%;width:90%;top:56%}
+.s4 #r1{left:5%;top:38%;width:90%}.s4 #r2{left:5%;top:64%;width:90%}
+#cd{left:3%;top:2%;width:94%;height:73%}.s5 #r1,.s6 #r1,.s7 #r1{left:7%;top:38%;width:41%}.s5 #r2,.s6 #r2,.s7 #r2{left:52%;top:38%;width:41%}
+.tag{width:45%;padding:6px 10px}#j1{left:3%;top:77%}#j2{left:52%;top:77%}#p1{left:3%;top:89%}#p2{left:52%;top:89%}
+#en{left:4%;width:92%;top:8%;padding:20px}#en dl{grid-template-columns:minmax(0,1fr)}#en dt{line-height:1.6;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:640px){.m text{font-size:20px}.m .sm{font-size:19.5px}}
+@media(max-width:860px){.r b{position:relative;z-index:1;margin-bottom:6px}.r mark{line-height:1.5}}
+</style></head><body>
+<header><div class="top"><h1>How we turn a scanned dictionary into text</h1><div class="ctl" id="sp"><button class="ib" id="pp" type="button"></button><button class="ib" id="sx" type="button"></button><button class="ib" id="theme" type="button" aria-label="Switch light or dark" title="Switch light or dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button></div></div>
+<div id="stage" class="s0" role="img" aria-label="Animation of one dictionary word moving from scanned page to saved entry">
+<div id="pg"><img src="img/page.png" width="760" height="1074" alt=""><svg viewBox="0 0 760 1074" id="bx"></svg></div>
+<div id="cd"></div><div id="st"><img src="img/word.png" width="1418" height="186" alt=""></div><div id="hw"><img src="img/head.png" width="864" height="672" alt=""></div>
+<div id="wall"></div><div id="wl">They can’t see each other’s work</div>
+<div class="r" id="r1"><b>Reader A</b><span><mark>နှား</mark></span></div><div class="r" id="r2"><b>Reader B</b><span><mark>နား</mark></span></div>
+<div class="tag" id="j1"><b>Judge AI</b>suggests A</div><div class="tag" id="j2"><b>Our OCR model</b>says B</div>
+<div class="tag pp" id="p1"><b>Reviewers 1, 2</b>pick B</div><div class="tag pp" id="p2"><b>Reviewers 3, 4</b>pick B</div>
+<div id="en"><strong>ဗူးလုံးနားမထွင်း</strong><dl><dt>Part of speech</dt><dd>ကြိဝိ</dd><dt>Said as</dt><dd>ဗူးလုန်းနားမထွင်း</dd><dt>Meaning</dt><dd>ရှင်းလင်းပြတ်သားခြင်း မရှိပဲ။</dd></dl><span id="ok">Checked by a person</span></div>
+</div>
+<div class="dots" id="dots"></div>
+<div class="cap"><div><h2 id="ct"></h2><p id="cp"></p></div><div class="ctl"><button class="ib" id="pv" type="button"></button><button class="ib" id="nx" type="button"></button></div></div>
+<p class="note">This is a real entry from volume ၃. ဗူးလုံးနားမထွင်း means “in an unclear way”. Reader A was Opus 5.5 and Reader B was Fable 5.2. We now use Opus 5.6 and Gemini Carbon.</p></header>
+<main>
+
+<section id="words"><h2>Words we use</h2><dl><div><dt>Reader</dt><dd>AI that types what it sees</dd></div><div><dt>Card</dt><dd>one question for a person</dd></div><div><dt>Judge AI</dt><dd>suggests an answer</dd></div><div><dt><a href="#ocr" id="ocrl">Our OCR model</a></dt><dd>OCR we trained on this book’s print; gives a second opinion</dd></div><div><dt>Desk</dt><dd>where people answer cards</dd></div></dl></section>
+<section><h2>How the system changed</h2><p class="lead"><span>We started on 7 November with one AI reader. Choose a version to see how it worked, or play all seven in order. Tap a box to read what it does.</span></p>
+<div class="vs" id="vs" role="group" aria-label="Version"></div>
+<div class="vt"><p id="vp" aria-live="polite"></p><button class="ib" id="ev" type="button"></button></div>
+<div id="map"><svg id="sv" aria-hidden="true"></svg></div>
+<div class="key"><span><i></i>page text</span><span><i class="c"></i>review card</span><span><i class="g"></i>a test on proofread pages</span><span>Coloured boxes are new in this version</span></div>
+<div class="nt" aria-live="polite"><h3 id="nh"></h3><p id="np"></p></div></section>
+
+<section id="methods"><h2>How we catch mistakes</h2><p class="lead"><span>AI can make a mistake and still sound sure. People miss things too, especially when they’re tired. These are the ways we deal with that.</span></p>
+<div class="ms" id="ms"></div></section>
+
+<section id="faq"><h2>FAQ</h2><div class="fg"><h3>Rules we follow</h3><div><details><summary>Do you fix old spellings?</summary><div class="fa"><p>No. We keep what the book prints. It has ဂျာပန် where people now write ဂျပန်, so we save ဂျာပန်. AI models like to modernise spellings without telling you, so the readers are told not to, and we keep a list of old forms to remind reviewers.</p><p>The same goes for wording. If a sentence sounds clumsy in the book, it stays clumsy.</p></div></details><details><summary>What if the print is damaged or has specks?</summary><div class="fa"><p>If a letter can’t be read, we mark the spot as unreadable. A reviewer can suggest what was there, and we save that separately from the printed text.</p><p>Specks of ink can look like real marks. Readers leave them out and note where they were.</p></div></details><details><summary>Who decides when reviewers disagree?</summary><div class="fa"><p>The card goes back to the reviewers. They answer again without seeing the other answers, and this time they give a reason. If there’s still no majority, the team talks it over and decides together.</p></div></details></div></div><div class="fg"><h3>Automatic fixes</h3><div><details><summary>What gets corrected without asking a person?</summary><div class="fa"><p>Only things that have one possible answer. Some examples:</p><table><tr><th>What we fix</th><th>From</th><th>To</th></tr><tr><td>A misreading that isn’t a real word</td><td>ပြီးလျင်</td><td>ပြီးလျှင်</td></tr><tr><td>A cited book’s short name</td><td>ကိကုဏ်</td><td>ဏိကုဏ်</td></tr><tr><td>A letter typed inside a page number</td><td>ဂ</td><td>၈</td></tr><tr><td>Rows of dots, however many are printed</td><td>....</td><td>…</td></tr></table><p>We also put the marks in each syllable in the standard typing order. That changes how the text is stored, and it looks the same on screen.</p><p>သဏ္ဌာန် (shape) is one we don’t fix automatically. The book nearly always prints it with ဌ, but our proofread pages also have it once with ဍ. When a reader types သဏ္ဍာန်, we make a card and a person checks the print.</p></div></details><details><summary>How does a fix become a rule?</summary><div class="fa"><p>When the same mistake keeps coming back, we collect every place it appears and compare them with the scans. The team then decides whether to use the fix. If the “wrong” form is also a real word, we don’t replace it everywhere. We may still fix it in one narrow place, such as just before a page number.</p></div></details><details><summary>What did you correct in bulk?</summary><div class="fa"><p>Mostly the short names of cited books. The dictionary quotes the same books again and again, so one misread name turns up on many pages. We checked the misread names against the dictionary’s own list of cited books and the scans, then fixed them together.</p><p>For a few names, the print itself varies. There we use the spelling from the book’s list.</p></div></details><details><summary>Which checks did you remove?</summary><div class="fa"><p>Some checks made plenty of cards and found almost nothing. A check on letters stacked under ဏ led to no changes in 48 answered cards. A check on unusual letters in pronunciations led to none in 49. We dropped both. We also stopped asking about tall ါ and round ာ, because they are the same letter.</p></div></details></div></div><div class="fg"><h3>Common mistakes</h3><div><details><summary>What do AI readers get wrong most often?</summary><div class="fa"><ul><li>They drop the small ှ, especially when the word without it is also a real word, as with နှား and နား.</li><li>They mix up ု and ူ, which look very close under န in this typeface.</li><li>They mix up ိ and ီ.</li><li>They read a speck of ink as a mark.</li><li>They read the old shape of ဧ as two letters, so ဧည့် becomes ညေ့်.</li><li>They write the modern spelling in place of the printed one.</li></ul></div></details><details><summary>What if both readers make the same mistake?</summary><div class="fa"><p>That’s the hardest kind to catch, because no card is made. Using models from different companies helps, since they tend to slip in different places. The alphabetical order, the list of cited books and references to other words also catch some. A few will still get through.</p></div></details></div></div><div class="fg"><h3>Model tests</h3><div><details><summary>Which AI reads this dictionary best?</summary><div class="fa"><p>We tested the models on 60 pages that our reviewers had checked line by line. Later, AI models read those pages again and pointed out places that might still be wrong. We looked at each one and fixed the real mistakes before counting these scores. An entry counts as wrong if even one mark is off.</p><table><tr><th>Reader</th><th>Wrong entries out of 1,478</th></tr><tr><td>Opus 5.6</td><td>30</td></tr><tr><td>Sonnet 5.6</td><td>78</td></tr><tr><td>Gemini Carbon</td><td>182</td></tr><tr><td>Fable 5.2</td><td>214</td></tr><tr><td>Opus 5.5</td><td>259</td></tr></table><p class="fn">We tried Fable 5.1 on only five of these pages, so it isn’t in the table. It got 34 of the 136 entries wrong there. Fable 5.2 got 12 wrong on its first try at the same pages.</p></div></details><details><summary>Then why is Carbon the second reader, and not Sonnet?</summary><div class="fa"><p>The second reader’s job is to disagree when Opus is wrong. Sonnet and Opus often make the same mistake, so that pair missed 10 wrong entries in the test. Opus and Carbon missed 2. Carbon makes more mistakes of its own, and that costs us some extra cards, but it hides fewer errors.</p></div></details><details id="ocr"><summary>Why not use an OCR model to read the pages?</summary><div class="fa"><p>We tried. OCR was good, but the large AI models were better on this book. We compared them on 769 entries from 38 proofread pages. The OCR model we trained for this book made a mistake in 254 of them, Opus 5.5 in 131, and Opus 5.6, which we use now, in 16. The OCR model wasn’t trained on any of these pages.</p><p>We also tested <a href="https://github.com/datalab-to/surya" target="_blank" rel="noopener">Surya</a>, another OCR model, in <a href="https://huggingface.co/pndaza/surya-ocr-burmese-8bit-MLX" target="_blank" rel="noopener">a version tuned for Burmese by pndaza</a>. On other Burmese books it got only 0.79% of letters wrong, so it’s a good choice for general Burmese OCR.</p><p>We fine-tuned a model because this dictionary has an old typeface and its own layout, which a general model hasn’t seen much of. We started from <a href="https://huggingface.co/pndaza/burmese-kraken-ocr" target="_blank" rel="noopener">a public Burmese model, also by pndaza</a>, and trained it further on lines from our proofread pages. Then we tested it on 91 other checked pages that it had never seen. The share of wrong letters went from 28% to 0.58%. It only learned this book, so it isn’t meant for other books.</p><p>We use it for a second opinion on cards. It doesn’t write the text.</p></div></details><details><summary>Did you try a spell checker or word lists?</summary><div class="fa"><p>Yes, and we don’t use either. The word lists caught 17% of one-mark mistakes and also flagged 16% of the correct entries. The spell checker picked the right reading 60% of the time. Always picking Fable would have scored 61%.</p><p>The book also has many old spellings, which these tools treat as mistakes.</p></div></details><details><summary>Did you try a smaller, cheaper AI as a checker?</summary><div class="fa"><p>Yes. We asked Haiku to look over text that Opus had typed. It found 2 of 15 wrong entries, so we dropped the idea.</p></div></details></div></div><div class="fg"><h3>Trusting the result</h3><div><details><summary>How do I know how well a word was checked?</summary><div class="fa"><p>Each word records how it was checked: read line by line, answered on a card, or accepted because the readers agreed. It also has a confidence score. Most of those scores come from comparing earlier answers with pages we had checked line by line.</p></div></details><details><summary>Can a saved word still be wrong?</summary><div class="fa"><p>Yes. People miss things too. AI models helped us look again at 60 pages that our reviewers had already checked line by line. We found 33 more mistakes and fixed them. If a better model comes along, we plan to read the least certain words again.</p></div></details></div></div></section>
+<section class="end"><h2>What still needs a person</h2><p><span>AI has now read every page. Reviewers are still working through the cards, and those answers go into the saved text. When all the readers type the same thing and no check finds a problem, the word is usually saved without a person seeing it. You can see <a href="../progress/">how much people have checked so far</a>.</span></p><p><a href="../">Back to the dictionary</a></p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)').matches
+let still=false,sp=1
+const IC={pause:'M7 5h4v14H7zM13 5h4v14h-4z',play:'M8 5v14l11-7z',stop:'M6 6h12v12H6z',back:'M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z',next:'M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z'}
+const icon=(id,k,t)=>{const b=$(id);b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`}
+const ctl=()=>{icon('pp',still?'play':'pause',still?'Play':'Pause');$('sx').textContent=sp+'×';$('sx').setAttribute('aria-label',sp===1?'Slow down to 0.5×':'Back to 1× speed')}
+ctl();icon('pv','back','Previous step');icon('nx','next','Next step');icon('ev','play','Play all versions')
+const rate=()=>document.getAnimations().forEach(a=>{if(a.playbackRate!==sp)a.playbackRate=sp})
+const R=(x,y,w,h,c)=>`<rect pathLength="1" x="${x*7.6}" y="${y*10.74}" width="${w*7.6}" height="${h*10.74}" stroke="${c}"/>`
+const tk=(x,a,k)=>a.map((y,i)=>`<line class="tk" style="transition-delay:${.7+(i+k)*.06}s" x1="${x*7.6-26}" x2="${x*7.6-4}" y1="${y*10.74}" y2="${y*10.74}"/>`).join('')
+$('bx').innerHTML=R(2.43,0.74,95.09,3.16,'var(--deep)')+R(2.43,4.91,45.93,87.86,'var(--col)')+R(50.84,4.91,46.88,87.86,'var(--col)')+tk(2.73,[6.11, 25.61, 29.54, 35.37, 39.09, 58.46, 66.25, 70.04, 79.65, 87.72],0)+tk(51.24,[6.25, 12.0, 19.65, 25.4, 29.26, 36.98, 44.7, 50.39, 59.02, 68.77, 85.54],11)+`<rect id="cut" x="36" y="262" width="334" height="44"/>`
+const T=[['Scan','Start with the scanned page','The PDF only holds pictures of the pages, so there is no text to copy. We take out one page and straighten it.'],
+['Layout','Find the columns and words','A script finds the header and the two columns. It puts an orange mark where each new word starts.'],
+['Cut','Cut the page into strips','In Burmese, one tiny circle can change a word. We enlarge a few lines at a time so the AI can see the small marks. From here we follow a single word.'],
+['Read','Two AI models type what they see','Both get the same strip. Each types out the printed text on its own.'],
+['Compare','Compare the two','If they typed the same thing, we usually accept it. Here they disagree on one small mark: A typed နှား (cow) and B typed နား (ear). At least one of them is wrong.'],
+['Card','Make a card for the reviewers','The card shows the print and both versions. Another AI, the judge, suggests A. Our OCR model, which we trained on this book’s print, says B. They don’t agree, so a person has to look.'],
+['People','A person picks the right one','Four reviewers looked at the print without seeing each other’s answers, and all picked B. Our OCR model was right this time, and the judge AI was wrong.'],
+['Save','Save the word','We save the word with its meaning and pronunciation. We also record how it was checked.']]
+let s=0,go=!RM,tm,seen=true
+$('dots').innerHTML=T.map((t,i)=>`<button type="button" aria-label="${t[1]}"><span>${t[0]}</span></button>`).join('')
+const D=[...$('dots').children]
+function step(n){s=(n+8)%8;$('stage').className='s'+s;$('ct').textContent=T[s][1];$('cp').textContent=T[s][2];D.forEach((d,i)=>i===s?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));arm()}
+function arm(){clearTimeout(tm);rate();if(go&&seen&&!still)tm=setTimeout(()=>step(s+1),(s===3?6200:5000)/sp)}
+D.forEach((d,i)=>d.onclick=()=>step(i))
+$('pv').onclick=()=>step(s-1);$('nx').onclick=()=>step(s+1)
+const io1=new IntersectionObserver(e=>{seen=e[0].isIntersecting;arm()});io1.observe($('stage'))
+
+const V=[['One reader','7 Nov','Opus read each page and listed the places it wasn’t sure about. We checked only those. The trouble was that it also made mistakes it didn’t notice.'],
+['Two blind readers','8 Nov','We added Fable 5.1, which read the same pages without seeing Opus’s text. Now we checked the places where the two disagreed. An AI judge began suggesting answers too.'],
+['Review website','12 Nov','The cards moved to a website so more people could help. Several people answer the same card. If they disagree, it goes to another round, where they have to give a reason.'],
+['Third reader','17 Nov','Sometimes Opus and Fable made the same mistake, so we added Gemini Carbon as a third reader. When the judge was very sure and Carbon agreed, the card was answered automatically.'],
+['Our OCR model','23 Nov','We trained our own small OCR model on this book’s print. It looks at the shapes on the page and says which version fits better.'],
+['Grid desk','29 Nov','The reviewers were getting tired. We put cards with the same kind of difference side by side, and used tested rules to remove cards that didn’t need a person.'],
+['Opus 5.6 + Carbon','22 Dec, today','Opus 5.6 makes far fewer mistakes, so we went back to two readers and stopped the automatic answers. People now check the places where the readers disagree.']]
+// id: [first version, last version, column, row, label, what it does]
+const N={pdf:[1,7,0,1,()=>'Scanned PDF','The five volumes, as pictures of pages. We never change these files.'],
+cut:[1,7,1,1,()=>'Layout and strips','Finds the columns and the start of each word, then cuts the page into enlarged strips.'],
+opus:[1,7,2,0,v=>v>6?'Opus 5.6':'Opus 5.5','The main reader. It types what is printed, including old spellings.'],
+fable:[2,6,2,1,v=>v>2?'Fable 5.2':'Fable 5.1','The second reader until 22 December. We moved from Fable 5.1 to 5.2 around 10 November. It rarely made the same mistakes as Opus 5.5, so comparing them found most errors.'],
+tess:[1,3,2,2,()=>'Tesseract','An older text recognition program. We used it to warn us if a whole column went badly wrong. It never gave a warning, so we removed it.'],
+carb:[4,7,2,2,()=>'Gemini Carbon','Google’s model. It joined as the third reader and is the second reader now.'],
+chk:[1,7,3,1,()=>'Automatic checks','Normalization happens here: the same letters can be typed in more than one order, so we save them all one way and fix a short list of known misreadings. This step also splits each entry into parts and checks alphabetical order, abbreviations and the list of cited books.'],
+cmp:[1,7,4,1,v=>v>1?'Compare':'List of doubts',v=>v>1?'Matches up what the readers typed. If they differ, or a check finds a problem, we make a card. The rest follows the dotted line and is saved.':'We checked the places Opus said it was unsure about. The rest was saved as it was.'],
+rec:[5,7,5,0,()=>'Our OCR model','A small OCR (text recognition) model we trained ourselves. We started from a public Burmese model (Kraken, by pndaza) and trained it further on our proofread pages. It compares both versions with the print. If it disagrees with the judge, the card gets a warning and no answer is selected in advance.'],
+jdg:[2,7,5,1,()=>'Judge AI','Looks at one card at a time. It suggests an answer, says how sure it is and explains why.'],
+aut:[4,6,5,2,()=>'Automatic answer','If the judge was very sure and Carbon had typed the same text, we accepted the answer. We still sent some of these cards to reviewers to check that this was safe.'],
+dsk:[1,7,6,1,v=>v<2?'Web page':v<3?'Card desk':v<6?'Review website':'Grid desk',v=>v<2?'Showed the scan beside the text, with a question for each doubt.':v<3?'One page of cards. Each showed the print, versions A and B, and buttons to choose.':v<6?'Reviewers signed in and answered one card at a time. It worked offline too.':'Shows similar cards side by side. Harder cards are shown one at a time.'],
+spl:[3,7,7,0,()=>'Disagreed cards','If reviewers disagree, the card is answered again, this time with a reason. The team talks over any that are still not settled.'],
+mrg:[3,7,7,1,()=>'Merge answers','Puts everyone’s answers together. If they match, we accept the answer. If they don’t, people look at the card again.'],
+sav:[1,7,8,1,()=>'Saved text','The final text, along with what each reader typed and what people decided. We can look back at any change or undo it.'],
+gld:[1,7,5,3,()=>'Proofread pages','Pages that our reviewers have checked line by line. Before we use a new reader or change its instructions, it reads these pages first and we compare its text with the correct one.']}
+let v=7,sel=null,P={},W=0,H=0,wide=true,paths={},tok=[],evo
+const has=(k,x=v)=>x>=N[k][0]&&x<=N[k][1],txt=f=>typeof f==='function'?f(v):f
+$('map').insertAdjacentHTML('beforeend',Object.keys(N).map(k=>`<button type="button" class="n" id="n-${k}"></button>`).join(''))
+$('vs').innerHTML=V.map((o,i)=>`<button type="button">${o[0]}<span>${o[1]}</span></button>`).join('')
+const edges=()=>{const E=[['pdf','cut']];for(const r of ['opus','fable','tess','carb'])if(has(r))E.push(['cut',r],[r,'chk']);E.push(['chk','cmp'])
+ if(has('jdg'))E.push(['cmp','jdg'],['jdg','dsk']);else E.push(['cmp','dsk'])
+ if(has('rec'))E.push(['cmp','rec'],['rec','dsk'])
+ if(has('aut'))E.push(['jdg','aut'],['aut','sav'])
+ if(has('mrg'))E.push(['dsk','mrg'],['mrg','spl'],['mrg','sav'],['spl','sav']);else E.push(['dsk','sav'])
+ E.push(['cmp','sav','by'],['sav','gld','gl'],['gld','opus','gl']);return E}
+function lay(){
+ const m=$('map');W=m.clientWidth;wide=W>=960;H=wide?430:880;m.style.height=H+'px'
+ const rs=['opus','fable','tess','carb'].filter(k=>has(k)),sp={1:[1],2:[.35,1.65],3:[0,1,2]}[rs.length]
+ for(const k in N){let c=N[k][2],r=N[k][3];const i=rs.indexOf(k);if(i>=0)r=sp[i]
+  if(wide)P[k]={x:56+c*(W-112)/8,y:80+r*92,c}
+  else{const q=(W-74)/3;P[k]=k==='gld'?{x:W-64,y:840,c:9}:{x:22+q*(r+.5),y:34+c*91,c}}
+  const n=$('n-'+k);n.style.left=P[k].x+'px';n.style.top=P[k].y+'px';n.className='n'+(has(k)?'':' off')+(v>1&&(N[k][0]===v||(k==='opus'&&v===7)||(k==='dsk'&&(v===2||v===3||v===6)))?' new':'');n.textContent=N[k][4](v);n.setAttribute('aria-pressed',sel===k)}
+ const n0=$('n-pdf'),hw=n0.offsetWidth/2,hh=wide?29:25;const rp=rs.map(k=>P[k]),g=wide?9:5,fx=Math.min(...rp.map(p=>p.x))-hw-g,fr=Math.max(...rp.map(p=>p.x))+hw+g,fy=Math.min(...rp.map(p=>p.y))-hh-g,fb=Math.max(...rp.map(p=>p.y))+hh+g
+ let h=`<rect class="grp" x="${fx}" y="${fy}" width="${fr-fx}" height="${fb-fy}" rx="18"/><text x="${wide?(fx+fr)/2:fx+2}" y="${fy-7}"${wide?' text-anchor="middle"':''}>Readers</text>`,i=0;paths={}
+ for(const [a,b,t] of edges()){const p=P[a],q=P[b];let d
+  if(t==='by')d=wide?`M${p.x} ${p.y-hh}V32Q${p.x} 14 ${p.x+18} 14H${q.x-18}Q${q.x} 14 ${q.x} 32V${q.y-hh}`:`M${p.x-hw} ${p.y+14}H26Q8 ${p.y+14} 8 ${p.y+32}V${q.y-18}Q8 ${q.y} 26 ${q.y}H${q.x-hw}`
+  else if(t==='gl'&&a==='sav')d=wide?`M${p.x} ${p.y+hh}V${q.y-18}Q${p.x} ${q.y} ${p.x-18} ${q.y}H${q.x+hw}`:`M${p.x} ${p.y+hh}V${q.y-18}Q${p.x} ${q.y} ${p.x+18} ${q.y}H${q.x-hw}`
+  else if(t==='gl'){const x=P.cut.x+(P.opus.x-P.cut.x)/2;d=wide?`M${p.x-hw} ${p.y}H${P.opus.x+18}Q${P.opus.x} ${p.y} ${P.opus.x} ${p.y-18}V${fb}`:`M${p.x+hw} ${p.y}Q${W-6} ${p.y} ${W-6} ${p.y-18}V${P.carb.y+18}Q${W-6} ${P.carb.y} ${W-24} ${P.carb.y}H${fr}`}
+  else if(a==='aut'&&wide)d=`M${p.x+hw} ${p.y}H${q.x-34}Q${q.x-24} ${p.y} ${q.x-24} ${p.y-10}V${q.y+hh}`
+  else if(a==='aut')d=`M${p.x} ${p.y+hh}V${q.y-18}Q${p.x} ${q.y} ${p.x-18} ${q.y}H${q.x+hw}`
+  else if(p.c===q.c){const g=Math.sign(wide?q.y-p.y:q.x-p.x);d=wide?`M${p.x} ${p.y+g*hh}V${q.y-g*hh}`:`M${p.x+g*hw} ${p.y}H${q.x-g*hw}`}
+  else if(wide){const x1=p.x+hw,x2=q.x-hw,m=(x1+x2)/2;d=`M${x1} ${p.y}C${m} ${p.y} ${m} ${q.y} ${x2} ${q.y}`}
+  else{const y1=p.y+hh,y2=q.y-hh,m=(y1+y2)/2;d=`M${p.x} ${y1}C${p.x} ${m} ${q.x} ${m} ${q.x} ${y2}`}
+  h+=`<path class="${t||''}" id="e${i}" d="${d}"/>`;paths[a+'>'+b]='e'+i++}
+ if(wide)h+=`<text x="${(P.cmp.x+P.sav.x)/2}" y="32" text-anchor="middle">Same text: saved without a card</text><text x="${(P.gld.x+P.opus.x)/2}" y="${P.gld.y-10}" text-anchor="middle">New readers are tested on these pages</text><text x="${(P.gld.x+P.sav.x)/2}" y="${P.gld.y-10}" text-anchor="middle">Reviewers check some pages</text>`
+ $('sv').innerHTML=h+'<g id="tk"></g>';for(const k in paths)paths[k]=$(paths[k]);tok=[]
+}
+function setV(n,by){v=n;if(sel&&!has(sel))sel=null;[...$('vs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===v));$('vp').textContent=V[v-1][2];lay();if(!RM&&!still){$('sv').animate([{opacity:0},{opacity:0,offset:.65},{opacity:1}],1100);born=1100;rate()}info();const b=$('vs').children[v-1],w=$('vs');w.scrollTo({left:b.offsetLeft-w.offsetLeft-60,behavior:RM?'auto':'smooth'});if(!by)stopEvo()}
+function info(){const k=sel||({1:'cmp',2:'fable',3:'spl',4:'carb',5:'rec',6:'dsk',7:'opus'})[v];$('nh').textContent=N[k][4](v);$('np').textContent=txt(N[k][5]);for(const j in N)$('n-'+j).setAttribute('aria-pressed',sel===j)}
+function stopEvo(){clearInterval(evo);evo=0;icon('ev','play','Play all versions')}
+$('vs').onclick=e=>{const b=e.target.closest('button');if(b){sel=null;setV([...$('vs').children].indexOf(b)+1)}}
+const tick=()=>{clearInterval(evo);evo=setInterval(()=>{if(v>=7)return stopEvo();setV(v+1,1);if(v===7)stopEvo()},6500/sp)}
+$('ev').onclick=()=>{if(evo)return stopEvo();if(still)speed(sp);sel=null;setV(1);icon('ev','stop','Stop');tick()}
+$('map').onclick=e=>{const b=e.target.closest('.n');if(b){sel=b.id.slice(2);stopEvo();info()}}
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+function route(){
+ if(Math.random()<.1)return{k:'g',e:['sav>gld','gld>opus']}
+ const rs=['opus','fable','tess','carb'].filter(k=>has(k)),x=Math.random(),end=[]
+ if(x<.45)end.push('cmp>sav')
+ else{if(has('jdg')){const y=Math.random();if(has('aut')&&y<.25)end.push('cmp>jdg','jdg>aut','aut>sav');else if(has('rec')&&y<.55)end.push('cmp>rec','rec>dsk');else end.push('cmp>jdg','jdg>dsk')}else end.push('cmp>dsk')
+  if(!end.includes('aut>sav')){if(has('mrg')){end.push('dsk>mrg');Math.random()<.3?end.push('mrg>spl','spl>sav'):end.push('mrg>sav')}else end.push('dsk>sav')}}
+ return{k:'p',rs,e:['pdf>cut','R','R2','chk>cmp',...end]}}
+const NS='http://www.w3.org/2000/svg'
+function mk(k){const g=document.createElementNS(NS,k==='g'?'circle':'rect');if(k==='g'){g.setAttribute('r',6);g.setAttribute('style','fill:var(--bg);stroke:var(--soft);stroke-width:3')}$('tk').append(g);return g}
+const TUCK=15
+function along(p,t){const L=p.getTotalLength(),s=Math.min(t,1)*(L+2*TUCK)-TUCK;if(s>=0&&s<=L)return p.getPointAtLength(s)
+ const a=p.getPointAtLength(s<0?0:L),b=p.getPointAtLength(s<0?1:L-1),o=s<0?-s:s-L;return{x:a.x+(a.x-b.x)*o,y:a.y+(a.y-b.y)*o}}
+const edgesOf=o=>{const e=o.e[o.i];return e==='R'?o.rs.map(r=>'cut>'+r):e==='R2'?o.rs.map(r=>r+'>chk'):[e]}
+const span=ids=>Math.max(700,Math.min(3200,Math.max(...ids.map(i=>paths[i]?paths[i].getTotalLength()+2*TUCK:0))/.1))
+function put(el,id,t,k){const p=paths[id];if(!p)return el.setAttribute('opacity',0);const q=along(p,t);el.setAttribute('opacity',1);if(k==='g'){if(id==='gld>opus')el.setAttribute('opacity',Math.max(0,Math.min(1,(1-t)*12-.4)));el.setAttribute('cx',q.x);el.setAttribute('cy',q.y);return}const c=k==='c',w=c?18:12,h=c?12:16;el.setAttribute('width',w);el.setAttribute('height',h);el.setAttribute('rx',2);el.setAttribute('x',q.x-w/2);el.setAttribute('y',q.y-h/2);el.setAttribute('style',`fill:var(${c?'--ink':'--blue'})`)}
+let mv=false,last=0,born=0
+function frame(t){const dt=Math.min(t-last,60)*sp;last=t
+ if(mv&&!still){born-=dt;if(born<=0&&tok.length<9){tok.push({...route(),i:0,t:0,el:[]});born=1100}
+  tok=tok.filter(o=>{o.t+=dt/span(edgesOf(o))
+   if(o.t>=1.12){o.i++;o.t=0;if(o.i>=o.e.length){o.el.forEach(x=>x.remove());return false}}
+   const e=o.e[o.i],ids=edgesOf(o)
+   while(o.el.length<ids.length)o.el.push(mk(o.k));while(o.el.length>ids.length)o.el.pop().remove()
+   ids.forEach((x,j)=>put(o.el[j],x,o.t,o.k==='g'?'g':o.i>3&&e!=='cmp>sav'?'c':'p'));return true})}
+ requestAnimationFrame(frame)}
+const io2=new IntersectionObserver(e=>{mv=e[0].isIntersecting});io2.observe($('map'))
+let lw=0;const ro=new ResizeObserver(()=>{if($('map').clientWidth!==lw){lw=$('map').clientWidth;lay()}});ro.observe($('map'));setTimeout(()=>$('map').classList.add('rdy'),600)
+
+const cell=(x,y,t,c='bx',k='')=>`<rect class="${c}" x="${x}" y="${y}" width="78" height="46" rx="11"/><text class="${k}" x="${x+39}" y="${y+30}" text-anchor="middle">${t}</text>`
+const M=[
+['Use models from different companies','Two models can miss the same tiny mark. When that happens they agree, and nobody notices. A model from another company tends to make different mistakes, so it can show us where to look.',
+ ['A','B','C'].map((r,j)=>`<text class="sm" x="20" y="${72+j*66}">Reader ${r}</text>`+['ရေ','မှာ','သွား'].map((w,i)=>cell(120+i*104,42+j*66,i===1&&j<2?'မာ':w)).join('')).join('')+`<rect class="ol a-late" x="216" y="34" width="94" height="194" rx="15"/><text class="a-late" x="452" y="136" fill="var(--red)" style="fill:var(--red)">Look here</text><rect class="bl a-scan" x="432" y="30" width="4" height="202"/>`],
+['Check the alphabetical order','The words in a dictionary are in order. If one is out of place, it may have been read wrongly, even if every reader typed the same thing. We also check each cited book against the dictionary’s own list.',
+ [['က',0],['ခ',1],['စ',2,1],['ဂ',3],['ဃ',4]].map(a=>`<g class="g${a[2]?' a-mid':''}">${a[2]?`<rect class="ol" x="150" y="${14+a[1]*48}" width="156" height="42" rx="11"/>`:''}</g><rect class="bx" x="154" y="${18+a[1]*48}" width="148" height="34" rx="11"/><text x="228" y="${41+a[1]*48}" text-anchor="middle">${a[0]}</text>`).join('')+`<g class="a-mid"><path class="ln" d="M312 131H350"/><text x="362" y="128">Out of order:</text><text class="sm" x="362" y="152">maybe read wrongly</text></g>`],
+['The OCR model can be wrong too','The bold letter in this word is blurry. Our OCR model said ဂိုခေါင်. The judge AI suggested ဂိုဒေါင် (warehouse), and both reviewers agreed with the judge. That’s why neither of them decides alone. When they disagree, a person looks at the print.',
+ `<rect x="100" y="10" width="360" height="98" rx="11" fill="#fff"/><image href="img/ocr.png" x="110" y="14" width="340" height="90"/><rect class="rd a-beam" x="116" y="12" width="4" height="94"/><text class="sm" x="175" y="140" text-anchor="middle">Judge AI</text><text class="sm" x="385" y="140" text-anchor="middle">Our OCR model</text><rect class="bx" x="90" y="152" width="170" height="60" rx="11"/><text x="175" y="190" text-anchor="middle">ဂိုဒေါင်</text><rect class="bx" x="300" y="152" width="170" height="60" rx="11"/><text x="385" y="190" text-anchor="middle">ဂိုခေါင်</text><g class="a-late"><rect class="bl" x="90" y="152" width="170" height="60" rx="11"/><text class="w" x="175" y="190" text-anchor="middle">ဂိုဒေါင်</text><text class="sm" x="175" y="240" text-anchor="middle">Reviewers agreed</text></g>`],
+['Put similar cards together','It’s tiring to look for a different kind of mistake on every card. We group the cards so that a whole row asks about the same small mark, and reviewers can answer the row in one go.',
+ [['ိ / ီ','bl'],['ု / ူ','rd'],['ှ','bx']].map((k,r)=>[0,1,2,3].map(c=>{const n=(r*4+c)*5%12,tx=(n%4-c)*112,ty=(Math.floor(n/4)-r)*76;return `<g class="a-c" style="--x:${tx}px;--y:${ty}px"><rect class="${k[1]}" x="${62+c*112}" y="${22+r*76}" width="96" height="60" rx="11"/><text class="${r<2?'w':''}" x="${110+c*112}" y="${59+r*76}" text-anchor="middle" style="font-size:23px">${['◌ိ ◌ီ','◌ု ◌ူ','◌ ◌ှ'][r]}</text></g>`}).join('')).join('')],
+['Reviewers answer separately','Reviewers can’t see each other’s answers, so nobody is swayed. If two people disagree, the card is answered again with a reason. If it’s still not settled, the team talks it over.',
+ `<g class="a-in1"><rect class="bl" x="40" y="40" width="130" height="58" rx="11"/><text class="w" x="105" y="75" text-anchor="middle">A</text></g><g class="a-in2"><rect class="rd" x="390" y="40" width="130" height="58" rx="11"/><text class="w" x="455" y="75" text-anchor="middle">B</text></g><text class="sm a-mid" x="280" y="75" text-anchor="middle">They disagree</text><g class="a-mid"><path class="ln" d="M105 98V130H280V150M455 98V130H280"/><rect class="bx" x="155" y="150" width="250" height="40" rx="11"/><text x="280" y="176" text-anchor="middle">Answer again, say why</text></g><g class="a-late"><path class="ln" d="M280 190V206"/><rect class="bl" x="215" y="206" width="130" height="38" rx="11"/><text class="w" x="280" y="231" text-anchor="middle">Decided</text></g>`],
+['Test changes on pages we trust','Our reviewers have checked some pages line by line. Before we switch to a new model or change its instructions, we try it on those pages. If it does worse, we don’t use it.',
+ `<path class="ln" d="M20 92H540M20 200H540"/><rect class="bx" x="250" y="20" width="60" height="222" rx="11"/><text class="sm" x="280" y="146" text-anchor="middle">Test</text><g class="a-door"><rect fill="var(--ink)" x="272" y="66" width="16" height="52" rx="6"/></g><rect fill="var(--ink)" x="272" y="174" width="16" height="52" rx="6"/><g class="a-gate"><rect class="bl" x="420" y="72" width="100" height="40" rx="11"/><text class="w" x="470" y="98" text-anchor="middle">Better</text></g><g class="a-back"><rect class="rd" x="20" y="180" width="100" height="40" rx="11"/><text class="w" x="70" y="206" text-anchor="middle">Worse</text></g>`],
+['Try a shortcut before using it','Some rules could save reviewers work by skipping cards. At first a rule only notes which cards it would skip, and people still answer them. We turn it on once their answers show that it’s safe.',
+ [0,1,2,3].map(i=>`<g class="${i%2?'a-off':''}"><rect class="bx" x="${50+i*122}" y="70" width="96" height="70" rx="11"/><text x="${98+i*122}" y="112" text-anchor="middle">Card</text></g>${i%2?`<rect class="ol a-ghost" stroke-dasharray="6 6" x="${42+i*122}" y="62" width="112" height="86" rx="15"/>`:''}`).join('')+`<text class="sm" x="280" y="40" text-anchor="middle">Cards the rule would skip</text><text class="a-late" x="280" y="220" text-anchor="middle">Now we can skip them</text>`],
+['Keep the old spelling','AI often changes an old spelling to the modern one. We want the text as it was printed, so we keep the old spelling even if it looks unusual today.',
+ `<text class="sm" x="150" y="62" text-anchor="middle">Printed</text><rect class="bx" x="50" y="80" width="200" height="90" rx="16"/><text x="150" y="135" text-anchor="middle" style="font-size:28px">ဂျာပန်</text><text class="sm" x="410" y="62" text-anchor="middle">What AI may type</text><rect class="bx" x="310" y="80" width="200" height="90" rx="16"/><text x="410" y="135" text-anchor="middle" style="font-size:28px">ဂျပန်</text><path class="ol a-mid" d="M325 160L495 90"/><rect class="a-late" fill="none" stroke="var(--blue)" stroke-width="3" x="46" y="76" width="208" height="98" rx="20"/><text class="a-late" x="150" y="212" text-anchor="middle">Kept</text>`]]
+$('ms').innerHTML=M.map(m=>`<article class="m"><svg viewBox="0 0 560 262" role="img" aria-label="${m[0]}">${m[2]}</svg><h3>${m[0]}</h3><p>${m[1]}</p></article>`).join('')
+const io3=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);rate()}),{threshold:.25});document.querySelectorAll('.m').forEach(m=>io3.observe(m))
+function speed(x){still=!x;if(x)sp=x;document.documentElement.classList.toggle('still',still);ctl();if(still)stopEvo();else if(evo)tick();arm()}
+$('pp').onclick=()=>speed(still?sp:0);$('sx').onclick=()=>speed(sp===1?.5:1)
+for(const k of ['transitionrun','animationstart'])document.addEventListener(k,rate)
+if(RM)$('sp').hidden=true
+$('ocrl').onclick=e=>{e.preventDefault();$('ocr').open=true;$('ocr').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});$('ocr').firstElementChild.focus({preventScroll:true})}
+setV(7);step(0);if(!RM)requestAnimationFrame(frame)
+}</script><script>
+document.getElementById('theme').onclick=()=>{const root=document.documentElement,now=root.dataset.theme,dark=now?now==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('abhidan-theme',root.dataset.theme)}catch{}}
+</script></body></html>

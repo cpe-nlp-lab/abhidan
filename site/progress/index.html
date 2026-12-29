@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How much has been checked</title>
+<script>try{const t=localStorage.getItem("abhidan-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="description" content="How much of the Myanmar dictionary text people have checked, how often reviewers agree, and the limits.">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face { font-family: "Libre Franklin"; font-weight: 400; font-display: swap; src: url(../fonts/libre-franklin-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 600; font-display: swap; src: url(../fonts/libre-franklin-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 800; font-display: swap; src: url(../fonts/libre-franklin-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 400; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 600; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-600-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121315);--ink:light-dark(#16181c,#eceef0);--soft:light-dark(#5a5f6e,#a9aebd);--line:light-dark(#d6d0c6,#43413d);--a:light-dark(#1f4fc4,#6f97ff);--b:light-dark(#86a8f7,#2f56b8);--c:light-dark(#cfd2da,#4a4e59);--d:light-dark(#d9822b,#d9822b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin","Noto Sans Myanmar",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:44px max(4vw,16px) 48px}h1,h2,p,ul,dl,dd{margin:0}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:22ch}h2{font-size:21px;font-weight:800;margin:44px 0 14px}.lead{margin-top:12px;max-width:66ch;color:var(--soft)}
+.top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;margin-top:32px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.grid i{aspect-ratio:1;border-radius:4px}.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.key{display:grid;gap:18px}.key div{display:grid;grid-template-columns:18px 84px minmax(0,1fr);gap:14px;align-items:baseline}.key i{width:18px;height:18px;border-radius:4px;align-self:start;margin-top:7px}.key b{font-size:26px;font-weight:800;line-height:1.2}.key strong{display:block;font-weight:600}.key span span{font-size:15px;color:var(--soft)}
+.vol{display:grid;grid-template-columns:86px minmax(0,1fr) 132px;gap:10px 16px;align-items:center;font-size:15px}.bar{display:flex;gap:2px;height:20px}.bar i:first-child{border-radius:4px 0 0 4px}.bar i:last-child{border-radius:0 4px 4px 0}.vol span:nth-child(3n){font-variant-numeric:tabular-nums;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.nums dt{font-size:34px;font-weight:800;line-height:1.1}.nums dd{font-size:15px;line-height:1.45;margin-top:8px}.nums small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+a{color:inherit}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.ib{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}.ib:focus-visible{outline:3px solid var(--a);outline-offset:2px}ul{padding-left:20px;max-width:78ch}li{margin-bottom:8px}.foot{margin-top:32px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft);max-width:none}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);gap:28px}.grid{max-width:300px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.key div{grid-template-columns:18px 72px minmax(0,1fr);gap:10px}.vol{grid-template-columns:76px minmax(0,1fr) 44px;gap:10px}.vol em{display:none}}
+.vol em{font-style:normal}
+</style></head><body><main>
+<div class="head"><h1>People have checked about 1&nbsp;in&nbsp;8 dictionary entries</h1><button class="ib" id="theme" type="button" aria-label="Switch light or dark" title="Switch light or dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button></div>
+<p class="lead">AI models have read all five volumes: 28,456 entries on 1,180 pages. This is how each entry’s text stands on 29 December 2026.</p>
+<div class="top"><div><div class="grid" id="g" role="img" aria-label="100 squares: 7 proofread by people, 5 settled by people on a card, 80 with no recorded human check, 8 still waiting"></div><p class="cap">Each square is about 285 entries.</p></div>
+<div class="key">
+<div><i style="background:var(--a)"></i><b>6.9%</b><span><strong>Proofread by people</strong><span>Every line of the page was read against the scan. 1,957 entries on 80 pages.</span></span></div>
+<div><i style="background:var(--b)"></i><b>5.2%</b><span><strong>Settled by people on a card</strong><span>People checked the flagged part of the entry. 1,481 entries.</span></span></div>
+<div><i style="background:var(--c)"></i><b>80.2%</b><span><strong>No recorded human check</strong><span>The AI readers wrote the same text (21,783 entries), or a rule settled the question (1,042).</span></span></div>
+<div><i style="background:var(--d)"></i><b>7.7%</b><span><strong>Still waiting</strong><span>Flagged for people but not final. 2,193 entries, of which 78 already have at least one answer.</span></span></div>
+</div></div>
+<h2>By volume</h2><div class="vol" id="v"></div>
+<h2>How reliable it is</h2>
+<dl class="nums">
+<div><dt>90%</dt><dd>of shared cards got the same answer from everyone<small>2,240 of 2,499 cards</small></dd></div>
+<div><dt>0.85</dt><dd>agreement after allowing for luck, where 1 is perfect<small>Krippendorff’s alpha, 95% range 0.83 to 0.87</small></dd></div>
+<div><dt>97%</dt><dd>of reviewer answers matched the proofread text<small>1,359 of 1,408 answers</small></dd></div>
+<div><dt>99.8%</dt><dd>of entries matched the proofread text when both current AI readers agreed<small>1,278 of 1,280 entries, 60 pages</small></dd></div>
+</dl>
+<h2>What to keep in mind</h2>
+<ul>
+<li>Most of the text rests on AI readers agreeing. They can make the same mistake, and nobody would be asked about it.</li>
+<li>The 99.8% comes from proofread pages that we also used to choose the AI readers, so other pages could do worse.</li>
+<li>Many cards showed an AI suggestion, often already picked. That can make people agree more than they would on their own.</li>
+<li>Six people reviewed, and 310 cards have an answer from only one of them.</li>
+</ul>
+<p class="foot">Agreement covers all review cards with two or more answers, including cards about the list of cited books. It leaves out line-by-line proofreading and second rounds. “Matched” means the whole entry was the same as the proofread text. For 74 of the 1,042 entries settled by a rule, a person compared only the headword and label with the scan.</p>
+<p class="cap"><a href="../how-it-works/">How the text is made</a> · <a href="../">Back to the dictionary</a></p>
+</main><script>
+const el=(t,s)=>Object.assign(document.createElement(t),s),seg=['a','b','c','d']
+;[7,5,80,8].forEach((n,k)=>{for(let i=0;i<n;i++){const x=el('i');x.style.background=`var(--${seg[k]})`;g.append(x)}})
+const V=[['၁',622,1264,3778,0],['၂',350,217,4607,454],['၃',449,0,5065,598],['၄',254,0,5208,637],['၅',282,0,4167,504]],N=['Proofread by people','Settled by people on a card','No recorded human check','Still waiting']
+for(const[n,...c]of V){const t=c.reduce((a,b)=>a+b),b=el('div',{className:'bar'});c.forEach((x,k)=>{if(!x)return;const i=el('i',{title:`${N[k]}: ${x.toLocaleString()} of ${t.toLocaleString()} (${(100*x/t).toFixed(1)}%)`});i.style.cssText=`flex:${x} 0 0;background:var(--${seg[k]})`;b.append(i)})
+const p=el('span');p.append(`${Math.round(100*(c[0]+c[1])/t)}%`,el('em',{textContent:' by people'}));v.append(el('span',{textContent:'Volume '+n}),b,p)}
+</script><script>
+document.getElementById('theme').onclick=()=>{const root=document.documentElement,now=root.dataset.theme,dark=now?now==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('abhidan-theme',root.dataset.theme)}catch{}}
+</script></body></html>

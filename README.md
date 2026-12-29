@@ -21,6 +21,6 @@ The dictionary is the work of the Myanmar Language Commission (မြန်မ�
 | Original dictionary content | None given yet; see the [full statement](data/LICENSE.md) |
 | The project's own work on the data | [CC BY-NC 4.0](data/LICENSE.md) |
 | Code | [MIT](LICENSE) |
-| Fonts | [SIL Open Font License](site/fonts/OFL.txt) |
+| Fonts | SIL Open Font License: [Noto](site/fonts/OFL.txt), [Libre Franklin](site/fonts/OFL-LibreFranklin.txt) |
 
 To run it yourself or publish an update, see [MAINTAINING.md](MAINTAINING.md).
