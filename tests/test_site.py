@@ -135,3 +135,8 @@ def test_project_page_keeps_the_chosen_theme(page, address, name):
     expect(page.locator("html")).to_have_attribute("data-theme", "light")
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "light")
+
+
+def test_home_page_has_one_main_heading(page, address):
+    page.goto(address)
+    expect(page.locator("h1")).to_have_text("မြန်မာအဘိဓာန်")
