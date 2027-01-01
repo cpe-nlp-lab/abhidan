@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>About Abhidan</title>
+<script>try{const t=localStorage.getItem("abhidan-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="description" content="Who is turning the concise Myanmar dictionary into searchable text, and why.">
+<link rel="icon" type="image/png" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face { font-family: "Libre Franklin"; font-weight: 400; font-display: swap; src: url(../fonts/libre-franklin-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 600; font-display: swap; src: url(../fonts/libre-franklin-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-weight: 800; font-display: swap; src: url(../fonts/libre-franklin-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 400; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+@font-face { font-family: "Noto Sans Myanmar"; font-weight: 600; font-display: swap; src: url(../fonts/noto-sans-myanmar-myanmar-600-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+1000-109F, U+200B-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F; }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121315);--ink:light-dark(#16181c,#eceef0);--soft:light-dark(#5a5f6e,#a9aebd);--line:light-dark(#d6d0c6,#43413d);--a:light-dark(#1f4fc4,#6f97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Libre Franklin","Noto Sans Myanmar",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:44px max(4vw,16px) 48px}h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.02em}h2{font-size:21px;font-weight:800;margin:44px 0 14px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}p+p{margin-top:16px}a{color:inherit}
+.ib{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}.ib:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.team{display:grid;gap:12px}.team dt{font-weight:600}.team dd{color:var(--soft);font-size:15px}
+.foot{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft)}
+</style></head><body><main>
+<div class="head"><h1>About</h1><button class="ib" id="theme" type="button" aria-label="Switch light or dark" title="Switch light or dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button></div>
+<p>Abhidan (အဘိဓာန်) is a project of the CPE NLP Lab at King Mongkut’s University of Technology Thonburi (KMUTT). We are turning the concise Myanmar dictionary (မြန်မာအဘိဓာန် အကျဉ်းချုပ်) into text that people can search and software can use.</p>
+<p>Burmese has few reliable digital dictionaries. Spell checkers, translation and other language tools need them, and so do people who want to look up a word.</p>
+<p>AI models read the scanned pages, and people check the places where the readings differ. We keep the book’s own spellings. See <a href="../how-it-works/">how the text is made</a> and <a href="../progress/">how much has been checked</a>.</p>
+<h2>The dictionary</h2>
+<p>The dictionary is the work of the Myanmar Language Commission (မြန်မာစာအဖွဲ့), published 1978–1980. We claim no ownership of it, and we are asking for permission to publish it in full. This site shows a sample. Read the <a href="https://github.com/cpe-nlp-lab/abhidan/blob/main/data/LICENSE.md">full copyright statement</a>.</p>
+<h2>Team</h2>
+<dl class="team">
+<div><dt>Aye Hninn Khine</dt><dd>Project Executive</dd></div>
+<div><dt>Lin Min Phyo</dt><dd>Software Engineer</dd></div>
+<div><dt>Khant Thiri Maw</dt><dd>Burmese Language Support</dd></div>
+</dl>
+<p class="foot"><a href="../">Back to the dictionary</a></p>
+</main><script>
+document.getElementById('theme').onclick=()=>{const root=document.documentElement,now=root.dataset.theme,dark=now?now==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('abhidan-theme',root.dataset.theme)}catch{}}
+</script></body></html>

@@ -106,7 +106,7 @@ def test_every_page_credits_the_source(page, address):
         expect(credit.locator("a")).to_have_attribute("href", re.compile(r"/data/LICENSE\.md#"))
 
 
-@pytest.mark.parametrize("name", ["how-it-works", "progress"])
+@pytest.mark.parametrize("name", ["how-it-works", "progress", "about"])
 def test_project_page_opens_from_the_footer(page, address, name):
     page.goto(address)
     page.locator(f'footer a[href="{name}/"]').click()
@@ -124,7 +124,7 @@ def test_progress_shares_cover_every_entry(page, address):
     assert page.locator("#g i").count() == 100
 
 
-@pytest.mark.parametrize("name", ["how-it-works", "progress"])
+@pytest.mark.parametrize("name", ["how-it-works", "progress", "about"])
 def test_project_page_keeps_the_chosen_theme(page, address, name):
     page.emulate_media(color_scheme="light")
     page.goto(address)
