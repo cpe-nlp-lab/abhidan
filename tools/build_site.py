@@ -50,6 +50,7 @@ def site_files(data: Dataset) -> dict[str, str]:
         "consonants": consonants,
         "medials": [[m["mark"], m["name"]] for m in medials],
         "abbr": {a["abbreviation"]: a["full"] for a in data.abbreviations},
+        "roles": {a["abbreviation"]: a["role"] for a in data.abbreviations},
         "works": {w["abbreviation"]: {key: w[key] or "" for key in ("title", "author", "publication")} for w in data.cited_works},
         "redirects": {source: target for source, target in data.redirects.items() if target},
     }
@@ -64,11 +65,26 @@ def with_versions(page: str, files: dict[str, str]) -> str:
     return page
 
 
-def build(output: Path, address: str) -> None:
+def add_pictures(files: dict[str, str], pictures: Path) -> None:
+    sizes = json.loads((pictures / "sizes.json").read_text())
+    entries = json.loads(files["entries.json"])
+    missing = [e["headword"] for e in entries if e["id"] not in sizes]
+    if missing:
+        raise ValueError(f"{len(missing)} words have no picture, such as {missing[0]}")
+    for entry in entries:
+        entry["pic"] = sizes[entry["id"]]
+    files["entries.json"] = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+
+
+def build(output: Path, address: str, pictures: Path | None = None) -> None:
     files = site_files(dataset.load())
+    if pictures:
+        add_pictures(files, pictures)
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(SITE, output, ignore=shutil.ignore_patterns(".DS_Store"))
+    if pictures:
+        shutil.copytree(pictures, output / "words", ignore=shutil.ignore_patterns("*.json"))
     for name, content in files.items():
         (output / name).write_text(content)
     page = with_versions((SITE / "index.html").read_text(), files)
@@ -79,8 +95,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the website from the dataset.")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--address", default="", help="public address of the site, used by link previews")
+    parser.add_argument("--pictures", type=Path, help="folder of word pictures cut from the printed book; for a local copy only, until the scans are cleared for publishing")
     args = parser.parse_args()
-    build(args.output, args.address)
+    build(args.output, args.address, args.pictures)
     size = sum(p.stat().st_size for p in args.output.rglob("*") if p.is_file())
     print(f"{args.output}: {size / 1e6:.1f} MB")
 
